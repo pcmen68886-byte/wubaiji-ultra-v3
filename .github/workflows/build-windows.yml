@@ -1,0 +1,47 @@
+# Windows build: runs on every push to main, or from the Actions tab via "Run workflow".
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+      - name: Install Python dependencies
+        run: uv sync --frozen --all-extras
+      - name: Build Rust core
+        run: uv run maturin develop --uv --manifest-path crates/wubaiji_core/Cargo.toml --release
+      - name: Build DX12 engine
+        shell: pwsh
+        run: |
+          cmake --preset windows-x64-relwithdebinfo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build --preset windows-x64-relwithdebinfo --parallel
+      - name: Package application
+        run: uv run python -m tools.release.build_release --without-xess3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wubaiji-ultra-windows-x64
+          path: |
+            dist/**
+            !dist/symbols/**
+          if-no-files-found: error
