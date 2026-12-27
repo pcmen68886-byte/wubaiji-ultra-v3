@@ -287,6 +287,7 @@ __all__ = [
     "DMX_CHANNELS_PER_UNIVERSE",
     "EMPTY_ACTIVE_MASK_BYTES",
     "FULL_ACTIVE_MASK_BYTES",
+    "SUBTRACTIVE_COLOR_CHANNELS",
     "ZERO_UNIVERSE_BYTES",
     "ChannelFilterRule",
     "DmxFrame",
@@ -296,4 +297,17 @@ __all__ = [
     "OutputUniverseRoute",
     "SafetyInterlockRule",
     "TimecodeFrame",
+    "rgbw_to_cmy",
 ]
+
+
+SUBTRACTIVE_COLOR_CHANNELS: tuple[str, str, str] = (
+    "function_ColorSub_C",
+    "function_ColorSub_M",
+    "function_ColorSub_Y",
+)
+
+
+def rgbw_to_cmy(r: int, g: int, b: int, w: int = 0) -> dict[str, int]:
+    """Flag values that make a white-source CMY fixture show the requested RGB(W) colour."""
+    return {code: 255 - max(0, min(255, v + w)) for code, v in zip(SUBTRACTIVE_COLOR_CHANNELS, (r, g, b), strict=True)}

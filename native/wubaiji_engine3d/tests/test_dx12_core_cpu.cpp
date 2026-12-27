@@ -719,6 +719,34 @@ static void test_dmx_decode_universe_cache() {
     REQUIRE(rig.changed_fixtures == all && rig.decoded_fixtures_total == 3 && rig.skipped_fixtures_total == 0);
 }
 
+static void test_dmx_decode_cmy_flags() {
+    const nlohmann::json fixture = {
+        {"id", "spot"}, {"universe", 1},
+        {"channels", {{0, -1, "dimmer"}, {1, -1, "function_ColorSub_C"},
+                      {2, -1, "function_ColorSub_M"}, {3, -1, "function_ColorSub_Y"}}},
+    };
+    RigState rig;
+    REQUIRE(rig.load_from_json({{"universes", {1}}, {"fixtures", {fixture}}}, {1}));
+
+    std::array<uint8_t, 512> dmx{};
+    dmx[0] = 255;
+    rig.decode_targets(dmx.data(), dmx.size());
+    REQUIRE_NEAR(rig.fixtures[0].rgb.r, 1.0f, 1e-3f);
+    REQUIRE_NEAR(rig.fixtures[0].rgb.g, 1.0f, 1e-3f);
+    REQUIRE_NEAR(rig.fixtures[0].rgb.b, 1.0f, 1e-3f);
+
+    dmx[1] = 255;  // Full cyan removes red.
+    dmx[3] = 51;   // 20% yellow removes a fifth of blue.
+    rig.decode_targets(dmx.data(), dmx.size());
+    REQUIRE_NEAR(rig.fixtures[0].rgb.r, 0.0f, 1e-3f);
+    REQUIRE_NEAR(rig.fixtures[0].rgb.g, 1.0f, 1e-3f);
+    REQUIRE_NEAR(rig.fixtures[0].rgb.b, 0.8f, 1e-3f);
+
+    dmx[0] = 0;
+    rig.decode_targets(dmx.data(), dmx.size());
+    REQUIRE_NEAR(rig.fixtures[0].light, 0.0f, 1e-3f);
+}
+
 static void test_render_clock_advances_rotation_and_lift_between_dmx_samples() {
     const nlohmann::json fixture = {
         {"id", "motion"}, {"universe", 1}, {"anchor", {1, 2, 3}},
@@ -2329,6 +2357,7 @@ int main() {
     test_authored_lamp_pose_and_head_color(true);
     test_dmx_decode_and_motors();
     test_dmx_decode_universe_cache();
+    test_dmx_decode_cmy_flags();
     test_render_clock_advances_rotation_and_lift_between_dmx_samples();
     test_water_controls_commit_births_at_the_sample_time();
     test_pbr_light_bounds();

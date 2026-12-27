@@ -16,8 +16,10 @@ import msgspec
 
 from wubaiji.domain.dmx import (
     DMX_CHANNELS_PER_UNIVERSE,
+    SUBTRACTIVE_COLOR_CHANNELS,
     DmxMixRequest,
     DmxUniverseFrame,
+    rgbw_to_cmy,
 )
 from wubaiji.domain.effects import CurveMapping, ParameterEnvelope
 from wubaiji.domain.enums import (
@@ -384,8 +386,16 @@ class ProgrammerViewModel:
         return self.set_channel_range(channel_code, mode="flat", base=value, target=value)
 
     def set_rgbw_color(self, r: int, g: int, b: int, w: int = 0) -> None:
-        """Apply RGB(W) color values across matching active color channels."""
+        """Apply RGB(W) color values across matching active color channels (CMY flags get the complement)."""
         mapping = {"R": r, "G": g, "B": b, "W": w}
+        red = self.get_group("R")
+        rgb_ids = set(red.fixture_ids) if red is not None else set[str]()
+        for code, val in rgbw_to_cmy(r, g, b, w).items():
+            flag = self.get_group(code)
+            if flag is not None:
+                # Heads that also have RGB emitters keep their flags open so the colour is not filtered twice.
+                mapping[code] = 0 if rgb_ids.issuperset(flag.fixture_ids) else val
+                mapping[f"{code}_fine"] = 0
         changed = False
         for code, val in mapping.items():
             grp = self.get_group(code)
@@ -413,9 +423,11 @@ class ProgrammerViewModel:
         self._notify()
 
     def full_open(self) -> None:
-        """Open all intensity/color/hydraulic channels to 255 while homing bipolar motors."""
+        """Open all intensity/color/hydraulic channels to 255, homing motors and clearing CMY flags."""
         for g in self._groups.values():
             val = float(g.neutral_value) if g.is_bipolar else 255.0
+            if g.channel_code.startswith(SUBTRACTIVE_COLOR_CHANNELS):
+                val = 0.0
             g.mode = "flat"
             g.base_value = val
             g.target_value = val

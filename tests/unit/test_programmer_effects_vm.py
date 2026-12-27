@@ -596,3 +596,26 @@ def test_register_panels_exports_without_qapplication() -> None:
     assert set(reg.descriptors.keys()) == expected
     assert set(reg.factories.keys()) == {"programmer", "effects", "modifier_studio", "dispatch"}
     assert all(isinstance(entry, SimplePanelRegistration) for entry in reg.descriptors.values())
+
+
+@pytest.mark.unit
+def test_colour_picker_and_full_open_drive_cmy_flags() -> None:
+    cmy = ("function_ColorSub_C", "function_ColorSub_M", "function_ColorSub_Y")
+    profile = FixtureProfile(id="cmy", channel_count=4, channels=("dimmer", *cmy))
+    doc = ProjectDocument(
+        fixture_profiles=(profile,),
+        fixtures=(FixtureInstance(id="spot", def_id="cmy"),),
+    )
+    ctx = _make_sample_context()
+    ctx.session = _MemorySession(doc)
+    ctx.selection = _MemorySelection(fixture_ids=("spot",))
+    vm = ProgrammerViewModel(ctx)
+
+    def values() -> list[float]:
+        return [group.target_value for code in cmy if (group := vm.get_group(code)) is not None]
+
+    vm.set_rgbw_color(255, 0, 51)
+    assert values() == [0.0, 255.0, 204.0]
+
+    vm.full_open()
+    assert values() == [0.0, 0.0, 0.0]

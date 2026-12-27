@@ -75,8 +75,16 @@ EffectEmitterSpec parse_fx_spec(const nlohmann::json& j) {
     return spec;
 }
 
+/* 0/1/2 for the cyan/magenta/yellow subtractive flags, -1 for any other channel. */
+int subtractive_axis(const std::string& kind) {
+    if (kind == "function_ColorSub_C") return 0;
+    if (kind == "function_ColorSub_M") return 1;
+    if (kind == "function_ColorSub_Y") return 2;
+    return -1;
+}
+
 bool is_light_kind(const std::string& kind) {
-    return kind == "R" || kind == "G" || kind == "B" || kind == "W" || kind == "dimmer";
+    return kind == "R" || kind == "G" || kind == "B" || kind == "W" || kind == "dimmer" || subtractive_axis(kind) >= 0;
 }
 
 std::shared_ptr<AuthoredAirShooterProfile> parse_air_shooter_profile(const nlohmann::json& j) {
@@ -733,8 +741,11 @@ void RigState::decode_targets(const uint8_t* payload, size_t payload_len) {
         float prev_light = f.light;
         glm::vec3 max_rgb(0.0f);
         float max_light = 0.0f;
+        /* A head-wide CMY flag set lands in group 0 and also filters the pixel groups without their own. */
+        glm::vec3 head_filter(1.0f);
         for (size_t g = 0; g < f.group_slots.size(); ++g) {
             float r = 0.0f, gr = 0.0f, b = 0.0f, w = 0.0f, dim = 1.0f;
+            glm::vec3 filter = head_filter;
             for (const auto& cs : f.group_slots[g]) {
                 const float v = read_channel_norm(universe_bytes, cs.slot, cs.fine_slot);
                 if (cs.kind == "R") r = std::max(r, v);
@@ -742,7 +753,9 @@ void RigState::decode_targets(const uint8_t* payload, size_t payload_len) {
                 else if (cs.kind == "B") b = std::max(b, v);
                 else if (cs.kind == "W") w = std::max(w, v);
                 else if (cs.kind == "dimmer") dim = v;
+                else if (const int axis = subtractive_axis(cs.kind); axis >= 0) filter[axis] = 1.0f - v;
             }
+            if (g == 0) head_filter = filter;
             if (!f.group_has_rgb[g] && f.group_has_dimmer[g]) {
                 r = gr = b = dim;
             } else {
@@ -751,6 +764,9 @@ void RigState::decode_targets(const uint8_t* payload, size_t payload_len) {
                 gr = std::min(1.0f, (gr + w) * scale);
                 b = std::min(1.0f, (b + w) * scale);
             }
+            r *= filter.x;
+            gr *= filter.y;
+            b *= filter.z;
             const float l = std::max({r, gr, b});
             f.groups[g] = glm::vec4(r, gr, b, l);
             max_rgb = glm::max(max_rgb, glm::vec3(r, gr, b));
