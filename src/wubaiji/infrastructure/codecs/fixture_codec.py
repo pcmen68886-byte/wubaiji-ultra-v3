@@ -55,7 +55,7 @@ _DEFAULT_DFIX_FAMILIES: Final[dict[str, str]] = {
 }
 
 
-def _infer_family_from_channels(name: str, channels: Sequence[str]) -> str:
+def infer_family_from_channels(name: str, channels: Sequence[str]) -> str:
     lower = name.lower()
     for token, family in _DEFAULT_DFIX_FAMILIES.items():
         if token in lower:
@@ -147,7 +147,7 @@ class DfixFixtureCodec:
                         channels=channels,
                         gdtf_type_id=guid,
                         device_library_id=guid,
-                        family=_infer_family_from_channels(name, channels),
+                        family=infer_family_from_channels(name, channels),
                     )
                 )
                 continue
@@ -193,7 +193,7 @@ class DfixFixtureCodec:
                         channel_modes=modes_map,
                         gdtf_type_id=guid,
                         device_library_id=guid,
-                        family=_infer_family_from_channels(name, ch_names),
+                        family=infer_family_from_channels(name, ch_names),
                     )
                 )
 
@@ -545,7 +545,7 @@ class PatchCsvCodec:
                     name=type_name,
                     channel_count=mode_ch,
                     channels=channels,
-                    family=_infer_family_from_channels(type_name, channels),
+                    family=infer_family_from_channels(type_name, channels),
                 )
             )
 

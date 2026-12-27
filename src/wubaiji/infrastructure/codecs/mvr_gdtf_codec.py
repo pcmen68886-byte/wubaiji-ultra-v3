@@ -28,6 +28,8 @@ from scipy.spatial.transform import Rotation
 from wubaiji.domain.fixtures import FixtureInstance, FixtureProfile, resolve_fixture_position_m
 from wubaiji.domain.project import ProjectDocument, ProjectMetadata
 from wubaiji.infrastructure.codecs.depence_codec import parse_xml_bytes_safe, validate_zip_member_info
+from wubaiji.infrastructure.codecs.fixture_codec import infer_family_from_channels
+from wubaiji.infrastructure.codecs.gdtf_channels import layout_gdtf_mode
 from wubaiji.ports.registries import CodecDescriptor, CodecExportResult, CodecImportResult
 
 _PROFILE_NAMESPACE: Final[uuid.UUID] = uuid.UUID("b1c63e2c-f459-4926-8940-91003572b965")
@@ -213,23 +215,10 @@ def _summarize_gdtf_mode(mode: Any) -> GdtfModeSummary:
     return GdtfModeSummary(str(mode.name or "Default"), footprint, norm_breaks, len(mode.dmx_channels))
 
 
-def _slot_channel_names(mode_obj: Any) -> list[str]:
-    if not mode_obj.dmx_channels:
-        return ["dimmer"]
-    max_offset = max((max(ch.offset) for ch in mode_obj.dmx_channels if ch.offset), default=0)
-    slot_names = [f"ch_{i}" for i in range(1, max(1, max_offset) + 1)]
-    for ch in mode_obj.dmx_channels:
-        raw_attr = str(getattr(getattr(ch, "attribute", None), "name", "") or "")
-        if not raw_attr and getattr(ch, "logical_channels", None):
-            lc_attr = getattr(ch.logical_channels[0], "attribute", None)
-            raw_attr = str(getattr(lc_attr, "name", "") or getattr(lc_attr, "str_link", "") or (lc_attr or ""))
-        attr_name = _map_gdtf_attr_to_channel(raw_attr or str(ch.name or ""))
-        for idx_off, off in enumerate(ch.offset or ()):
-            if 1 <= int(off) <= len(slot_names):
-                slot_names[int(off) - 1] = (
-                    f"{attr_name}_fine" if idx_off > 0 and attr_name in ("motor_x", "motor_y") else attr_name
-                )
-    return slot_names
+def _gdtf_family(name: str, channels: Sequence[str]) -> str:
+    if "motor_x" in channels or "motor_y" in channels:
+        return "moving_head"
+    return infer_family_from_channels(name, channels)
 
 
 def inspect_gdtf_12_bytes(source: bytes) -> tuple[GdtfProfileSummary, list[FixtureProfile]]:
@@ -257,16 +246,20 @@ def inspect_gdtf_12_bytes(source: bytes) -> tuple[GdtfProfileSummary, list[Fixtu
             )
             profiles: list[FixtureProfile] = []
             for idx, m_sum in enumerate(modes):
-                channels = _slot_channel_names(fixture.dmx_modes[idx])
+                layout = layout_gdtf_mode(fixture.dmx_modes[idx])
                 pid = f"gdtf:{summary.fixture_type_id or summary.name}:{m_sum.name}"
                 profiles.append(
                     FixtureProfile(
                         id=pid,
                         name=f"{summary.name} ({m_sum.name})",
-                        channel_count=len(channels),
-                        channels=tuple(channels),
+                        channel_count=len(layout.channels),
+                        channels=tuple(layout.channels),
+                        function_channel_names=layout.names,
+                        function_channel_defaults=layout.defaults,
+                        channel_modes=layout.modes,
+                        motor_ranges=layout.motor_ranges,
                         gdtf_type_id=summary.fixture_type_id,
-                        family="generic",
+                        family=_gdtf_family(summary.name, layout.channels),
                     )
                 )
             if not profiles:
@@ -280,25 +273,6 @@ def inspect_gdtf_12_bytes(source: bytes) -> tuple[GdtfProfileSummary, list[Fixtu
                     )
                 )
             return summary, profiles
-
-
-def _map_gdtf_attr_to_channel(attr: str) -> str:
-    low = attr.lower()
-    if low == "dimmer":
-        return "dimmer"
-    if "coloradd_r" in low or low == "red":
-        return "R"
-    if "coloradd_g" in low or low == "green":
-        return "G"
-    if "coloradd_b" in low or low == "blue":
-        return "B"
-    if "coloradd_w" in low or low == "white":
-        return "W"
-    if low == "pan":
-        return "motor_x"
-    if low == "tilt":
-        return "motor_y"
-    return f"function_{attr}" if attr else "dimmer"
 
 
 def build_proxy_gdtf_bytes(profile: FixtureProfile) -> tuple[str, bytes]:
