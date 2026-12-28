@@ -1,6 +1,6 @@
-# 雾白纪 ULTRA (`wubaiji`) Third-Party Notices & License Compliance
+# Raylight (`wubaiji`) Third-Party Notices & License Compliance
 
-**Product:** 雾白纪 ULTRA (`wubaiji` v3.0.0)  
+**Product:** Raylight (`wubaiji` v3.0.0)  
 **First-Party License:** MIT  
 **Distribution Model:** Windows `--onedir --plain` (preserving LGPL dynamic-library swappability)  
 **GPL / AGPL Policy:** **ZERO** `GPL` / `AGPL` runtime components (`PyQt6`, `PyQt6-WebEngine`, and `Qt6WebEngineCore` are permanently excluded).
@@ -83,7 +83,7 @@ When `resources/engine3d/fsr3/amd_fidelityfx_dx12.dll` (`v1.1.4`) is included, i
 
 ### 4.1 Python Runtime Dependencies (BSD / Apache-2.0 / MIT / MPL-2.0 / PSF-2.0)
 
-| Component | License | Role in 雾白纪 ULTRA |
+| Component | License | Role in Raylight |
 |---|---|---|
 | `numpy`, `scipy`, `msgspec`, `zstandard`, `psygnal`, `superqt`, `httpx`, `httpcore`, `uvicorn`, `starlette`, `sse-starlette`, `click`, `idna`, `pycparser`, `python-dotenv`, `soundfile` (wrapper) | `BSD-3-Clause` | Numeric arrays, pure-SciPy MIR, zero-copy schema validation, Zstd frame compression, signals, Qt widgets, HTTP/MCP transport |
 | `wgpu`, `rendercanvas`, `Pygments` | `BSD-2-Clause` | TopView ambient WGSL/D3D12 canvas & syntax styling |
@@ -147,9 +147,9 @@ Statically compiled into `_wubaiji_core*.pyd` and verified by `cargo-deny` (`cra
 
 ## 7. Third-Party Format Interoperability & Trademark Notice
 
-Wubaiji ULTRA (`wubaiji`) is an independent open-source project and is **not** affiliated with, endorsed by, or sponsored by Syncronorm GmbH, Pangolin Laser Systems, DroneForge, or any third-party vendor. `Depence` is a trademark of Syncronorm GmbH. All product names, trademarks, and file extensions (`.depence`, `.dfix`, `.ddsf`, `BEYOND` / `SNTC`) belong to their respective owners and are used solely to identify interoperability targets.
+Raylight (`wubaiji`) is an independent open-source project and is **not** affiliated with, endorsed by, or sponsored by Syncronorm GmbH, Pangolin Laser Systems, DroneForge, or any third-party vendor. `Depence` is a trademark of Syncronorm GmbH. All product names, trademarks, and file extensions (`.depence`, `.dfix`, `.ddsf`, `BEYOND` / `SNTC`) belong to their respective owners and are used solely to identify interoperability targets.
 
 - **Clean-Room Unencrypted Interoperability Only:** Built-in codecs for `.ddsf` (drone show JSON trajectories), `.depence` (import-only unencrypted ZIP/XML show & stage interchange), `.dfix` (unencrypted fixture definitions), CSV patch tables, and `BEYOND SNTC` (UDP 8405) are implemented independently for unencrypted, user-accessible data interchange.
-- **Zero Encryption Circumvention & Zero Proprietary Asset Extraction:** Wubaiji ULTRA does **not** bundle, decrypt, circumvent, or extract proprietary third-party encrypted archives (`.depence` / `.dfix`) or proprietary binary 3D model/texture containers (`Content/Geometry.dat` / `resource.depack`). Encrypted third-party archives are cleanly refused; users should export open-standard **MVR 1.6 (`.mvr`)**, **GDTF 1.2 (`.gdtf`)**, **glTF 2.0 / GLB**, **FBX**, or unencrypted plain XML instead.
+- **Zero Encryption Circumvention & Zero Proprietary Asset Extraction:** Raylight does **not** bundle, decrypt, circumvent, or extract proprietary third-party encrypted archives (`.depence` / `.dfix`) or proprietary binary 3D model/texture containers (`Content/Geometry.dat` / `resource.depack`). Encrypted third-party archives are cleanly refused; users should export open-standard **MVR 1.6 (`.mvr`)**, **GDTF 1.2 (`.gdtf`)**, **glTF 2.0 / GLB**, **FBX**, or unencrypted plain XML instead.
 - **Zero Bundled Proprietary Assets or Keys:** This repository contains **zero** third-party commercial showfiles, **zero** copied vendor documentation or icons, **zero** copied vendor specifications, and **zero** decryption keys. All icons in `resources/icons/tabler/` are MIT-licensed Tabler Icons (`resources/icons/tabler/LICENSE`), all `resources/icons/art_assets/` entries carry permissive licenses recorded in `resources/icons/art_assets/LICENSES.md`, and all `resources/engine3d/` thumbnails and reference meshes are project-authored or permissively licensed.
 - **User Responsibility:** Users are solely responsible for ensuring they hold valid licenses, rights, and permissions for any third-party showfiles, media, or assets they import or convert.

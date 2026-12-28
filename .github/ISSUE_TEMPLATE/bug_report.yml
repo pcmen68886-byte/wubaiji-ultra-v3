@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a defect in 雾白纪 ULTRA v3 (DMX, Timeline, DX12 3D, UI, Codecs, or Governance)
+description: Report a defect in Raylight v3 (DMX, Timeline, DX12 3D, UI, Codecs, or Governance)
 title: "[Bug]: "
 labels: ["bug", "triage"]
 body:

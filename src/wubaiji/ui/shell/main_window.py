@@ -69,7 +69,7 @@ _LOG = logging.getLogger(__name__)
 
 
 class MainWindow(QMainWindow):
-    """Thin presentation shell for Wubaiji ULTRA driven strictly by injected services."""
+    """Thin presentation shell for Raylight driven strictly by injected services."""
 
     def __init__(
         self,
@@ -82,7 +82,7 @@ class MainWindow(QMainWindow):
     ) -> None:
         super().__init__(parent)
         self.setObjectName("wubaiji_main_window")
-        self.setWindowTitle("雾白纪 ULTRA")
+        self.setWindowTitle("Raylight")
         self.resize(1440, 900)
         bootstrap_main_window_theme(self, ctx)
 
@@ -827,15 +827,15 @@ class MainWindow(QMainWindow):
     def _sync_title(self) -> None:
         session = getattr(self._ctx, "session", None)
         if session is None:
-            self.setWindowTitle("雾白纪 ULTRA")
+            self.setWindowTitle("Raylight")
             return
         file_path = getattr(session, "file_path", None)
         dirty_mark = " *" if getattr(session, "is_dirty", False) else ""
         if not file_path:
-            self.setWindowTitle(f"雾白纪 ULTRA{dirty_mark}")
+            self.setWindowTitle(f"Raylight{dirty_mark}")
             return
         name = Path(str(file_path)).name or str(file_path)
-        self.setWindowTitle(f"雾白纪 ULTRA — {name}{dirty_mark}")
+        self.setWindowTitle(f"Raylight — {name}{dirty_mark}")
 
     def showEvent(self, event: QShowEvent) -> None:  # noqa: N802
         super().showEvent(event)

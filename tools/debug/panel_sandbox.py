@@ -187,7 +187,7 @@ def launch_panel_sandbox(
         win = QMainWindow()
         spec = registry.get_spec(panel_id)
         title = spec.title if spec is not None else panel_id
-        win.setWindowTitle(f"雾白纪 ULTRA Sandbox — {title} ({panel_id})")
+        win.setWindowTitle(f"Raylight Sandbox — {title} ({panel_id})")
         if not icon.isNull():
             win.setWindowIcon(icon)
 
@@ -216,7 +216,7 @@ def launch_panel_sandbox(
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m tools.debug.panel_sandbox",
-        description="Launch any single Wubaiji ULTRA panel in an isolated Warm-Ivory sandbox.",
+        description="Launch any single Raylight panel in an isolated Warm-Ivory sandbox.",
     )
     parser.add_argument("panel_id", nargs="?", default="", help="Registered panel_id (e.g. programmer, topview)")
     parser.add_argument("--list", action="store_true", help="List all registered panel IDs headlessly and exit")

@@ -639,7 +639,7 @@ class MvrCodec:
 
         root = ET.Element(
             "GeneralSceneDescription",
-            {"verMajor": "1", "verMinor": "6", "provider": "WubaijiULTRA"},
+            {"verMajor": "1", "verMinor": "6", "provider": "Raylight"},
         )
         scene = ET.SubElement(root, "Scene")
         layers = ET.SubElement(scene, "Layers")

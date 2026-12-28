@@ -1,4 +1,4 @@
-"""Commercial-grade release packaging, hygiene verification, and SBOM tools for 雾白纪 ULTRA."""
+"""Commercial-grade release packaging, hygiene verification, and SBOM tools for Raylight."""
 
 from __future__ import annotations
 

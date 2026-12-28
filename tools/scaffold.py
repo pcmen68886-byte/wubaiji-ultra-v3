@@ -695,7 +695,7 @@ def generate_scaffold(
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m tools.scaffold",
-        description="Scaffold a 100%-compliant Wubaiji ULTRA panel, effect, codec, track, or ai-provider.",
+        description="Scaffold a 100%-compliant Raylight panel, effect, codec, track, or ai-provider.",
     )
     parser.add_argument("kind", choices=SCAFFOLD_KINDS, help="Extension kind to scaffold")
     parser.add_argument("snake_name", help="Lowercase snake_case identifier (e.g. stage_notes)")

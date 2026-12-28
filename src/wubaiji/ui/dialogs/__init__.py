@@ -1,4 +1,4 @@
-"""Wubaiji ULTRA v3 commercial-grade dialogs package & DIALOG_REGISTRY."""
+"""Raylight v3 commercial-grade dialogs package & DIALOG_REGISTRY."""
 
 from __future__ import annotations
 

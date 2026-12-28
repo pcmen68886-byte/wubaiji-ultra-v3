@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
 
 APP_VERSION = "3.0.0"
 
-LGPL_NOTICE_TEXT = """雾白纪 ULTRA v3.0.0 (Route B Commercial Architecture)
+LGPL_NOTICE_TEXT = """Raylight v3.0.0 (Route B Commercial Architecture)
 
 主程序许可: MIT License
 Copyright (c) Wubaiji Team
@@ -36,13 +36,13 @@ class AboutLicensesDialog(QDialog):
     def __init__(self, sbom_path: str | Path | None = None, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("about_licenses_dialog")
-        self.setWindowTitle("关于 雾白纪 ULTRA 与开源许可")
+        self.setWindowTitle("关于 Raylight 与开源许可")
         self.setMinimumSize(520, 360)
 
         resolved_sbom = str(sbom_path) if sbom_path is not None else "sbom/wubaiji-cyclonedx.json"
 
         root = QVBoxLayout(self)
-        root.addWidget(QLabel(f"<b>雾白纪 ULTRA</b> · 版本 {APP_VERSION}", self))
+        root.addWidget(QLabel(f"<b>Raylight</b> · 版本 {APP_VERSION}", self))
         root.addWidget(QLabel(f"SBOM 物料清单路径: {resolved_sbom}", self))
 
         text = QPlainTextEdit(self)

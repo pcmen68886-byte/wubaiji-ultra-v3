@@ -45,10 +45,10 @@ def _write_dist_info(internal_dir: Path, name: str, version: str, license_expr: 
 
 
 def _create_clean_mock_bundle(root: Path, *, include_xess3: bool = True) -> Path:
-    bundle = root / "雾白纪ULTRA"
+    bundle = root / "Raylight"
     internal = bundle / "_internal"
     internal.mkdir(parents=True, exist_ok=True)
-    (bundle / "雾白纪ULTRA.exe").write_bytes(b"MZ-MOCK-EXE")
+    (bundle / "Raylight.exe").write_bytes(b"MZ-MOCK-EXE")
     (internal / "wubaiji_engine3d.dll").write_bytes(b"MZ-MOCK-DX12")
 
     core_dir = internal / "_wubaiji_core"
@@ -280,7 +280,7 @@ def test_sbom_scanner_is_truthful_and_rejects_gpl_or_dev_tools(tmp_path: Path) -
 def test_velopack_delta_gate_and_pdb_archiving(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     updates = tmp_path / "updates"
     updates.mkdir()
-    pack_id = "Wubaiji.Ultra"
+    pack_id = "Raylight"
     version = "3.0.0"
 
     full = updates / f"{pack_id}-{version}-full.nupkg"

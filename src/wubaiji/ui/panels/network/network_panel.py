@@ -101,7 +101,9 @@ class _FirewallProbeTask(QRunnable):
                 timeout=4.0,
                 check=False,
             )
-            has_wubaiji = "wubaiji" in proc.stdout.casefold() or "雾白纪" in proc.stdout
+            has_wubaiji = (
+                "raylight" in proc.stdout.casefold() or "wubaiji" in proc.stdout.casefold() or "雾白纪" in proc.stdout
+            )
             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             try:
                 sock.bind(("0.0.0.0", 0))
@@ -306,7 +308,7 @@ class NetworkPanel(QWidget):
         self._mvr_chk = QCheckBox("启用 MVR-xchange 站点发现", mvr_box)
         self._mvr_chk.toggled.connect(self._on_mvr_changed)
         mvr_lay.addWidget(self._mvr_chk)
-        self._mvr_station_edit = QLineEdit("Wubaiji ULTRA", mvr_box)
+        self._mvr_station_edit = QLineEdit("Raylight", mvr_box)
         self._mvr_station_edit.editingFinished.connect(self._on_mvr_station_edited)
         mvr_lay.addWidget(self._mvr_station_edit)
         lay.addWidget(mvr_box)

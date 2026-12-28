@@ -1,6 +1,6 @@
 # LGPL Corresponding Source Offer & Replaceable Dynamic Library Notice
 
-**Product:** 雾白纪 ULTRA (`wubaiji` v3.0.0)  
+**Product:** Raylight (`wubaiji` v3.0.0)  
 **Distribution Format:** Uncompressed Windows Directory Release (`--onedir --plain`, `upx=False`, `strip=False`)
 
 This distribution is assembled as an uncompressed Windows directory bundle so that every LGPL-licensed dynamic library and CPython extension module inside `_internal/` remains directly user-replaceable in full compliance with **GNU LGPL-2.1 (§4, §6)** and **GNU LGPL-3.0 (§4)**.
@@ -21,11 +21,11 @@ This distribution is assembled as an uncompressed Windows directory bundle so th
 
 ## 2. How to Replace LGPL Dynamic Libraries
 
-Because 雾白纪 ULTRA is packaged as an uncompressed `--onedir` distribution without UPX packing or static LGPL linking:
+Because Raylight is packaged as an uncompressed `--onedir` distribution without UPX packing or static LGPL linking:
 
-1. Locate the application installation directory containing `雾白纪ULTRA.exe` and `_internal/`.
+1. Locate the application installation directory containing `Raylight.exe` and `_internal/`.
 2. Replace the target ABI-compatible `.dll` or `.pyd` file inside `_internal/` (for example `_internal/PySide6/Qt6Widgets.dll`, `_internal/PySide6QtAds/_ads.pyd`, or `_internal/av.libs/avcodec-*.dll`) with your own compiled version of the same ABI/version series.
-3. Relaunch `雾白纪ULTRA.exe` — the application loads the replaced dynamic libraries directly at runtime.
+3. Relaunch `Raylight.exe` — the application loads the replaced dynamic libraries directly at runtime.
 
 ---
 

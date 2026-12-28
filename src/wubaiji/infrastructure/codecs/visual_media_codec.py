@@ -5,7 +5,7 @@ into `e3d.visual` `VisualMediaAsset` / `VisualMediaTrack` entries on `TimelinePr
 
 Third-Party Format & Trademark Notice (`.ddsf`):
     `.ddsf` is a third-party drone show interchange format associated with
-    Depence / DroneForge. Wubaiji ULTRA is an independent open-source project
+    Depence / DroneForge. Raylight is an independent open-source project
     and is not affiliated with, endorsed by, or sponsored by Syncronorm GmbH or
     DroneForge. This module implements a clean-room parser and serializer for
     unencrypted JSON trajectory files only, contains zero bundled third-party

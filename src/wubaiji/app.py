@@ -1,4 +1,4 @@
-"""Multi-mode CLI entrypoint and composition bootstrap for Wubaiji ULTRA.
+"""Multi-mode CLI entrypoint and composition bootstrap for Raylight.
 
 Supported modes:
 - Default desktop GUI (`wubaiji`)
@@ -42,7 +42,7 @@ _LOG = logging.getLogger("wubaiji.app")
 
 @dataclass(frozen=True, slots=True)
 class CliOptions:
-    """Parsed command-line options for Wubaiji ULTRA."""
+    """Parsed command-line options for Raylight."""
 
     fountain3d: bool = False
     mcp: bool = False
@@ -58,7 +58,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     """Construct the canonical CLI argument parser."""
     parser = argparse.ArgumentParser(
         prog="wubaiji",
-        description="雾白纪 ULTRA — Commercial-grade DMX, Fountain & Stage Show Control Suite",
+        description="Raylight — Commercial-grade DMX, Fountain & Stage Show Control Suite",
     )
     parser.add_argument(
         "--fountain3d",
@@ -347,7 +347,7 @@ def _run_fountain3d_standalone(options: CliOptions, ctx: Any) -> int:
         render_host,
         initial_mode=Visual3DMode.FANTASY_AAA,
     )
-    viewport.setWindowTitle("雾白纪 ULTRA · 3D 视口 (DX12)")
+    viewport.setWindowTitle("Raylight · 3D 视口 (DX12)")
     viewport.resize(1280, 720)
     if options.check_boot:
         viewport.close_viewport()

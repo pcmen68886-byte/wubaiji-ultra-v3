@@ -1,4 +1,4 @@
-"""Wubaiji ULTRA workbench shell: registry, ADS dock host, FLIP morph, DX12 viewport, chrome."""
+"""Raylight workbench shell: registry, ADS dock host, FLIP morph, DX12 viewport, chrome."""
 
 from __future__ import annotations
 

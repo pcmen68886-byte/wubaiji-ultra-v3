@@ -456,7 +456,7 @@ def run_release_gates(*, repo_root: Path = REPO_ROOT) -> list[GateResult]:
 
     # Audit latest built plain bundle if present under dist/
     dist_dir = repo_root / "dist"
-    bundles = sorted(dist_dir.glob("雾白纪ULTRA_v*_plain/雾白纪ULTRA")) if dist_dir.is_dir() else []
+    bundles = sorted(dist_dir.glob("Raylight_v*_plain/Raylight")) if dist_dir.is_dir() else []
     if bundles:
         from tools.release.build_release import BundleHygieneError, run_bundle_hygiene_gate
 
@@ -509,7 +509,7 @@ def render_table(
     """Format a crisp human- and AI-readable governance pass/fail summary table."""
     lines: list[str] = [
         "========================================================================================",
-        " Wubaiji ULTRA v3 — Commercial Software Engineering Governance Gate Report",
+        " Raylight v3 — Commercial Software Engineering Governance Gate Report",
         "========================================================================================",
         f"{'STATUS':<8} {'CATEGORY':<13} {'GATE ID':<34} {'SUMMARY'}",
         "----------------------------------------------------------------------------------------",
@@ -554,7 +554,7 @@ def render_table(
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m tools.quality.check_commercial_gates",
-        description="Run Wubaiji ULTRA commercial software engineering & visual parity governance gates.",
+        description="Run Raylight commercial software engineering & visual parity governance gates.",
     )
     parser.add_argument(
         "--static", action="store_true", help="Run AST, SSOT, QSS/Hex, clone, LOC/C901, icon & DAG gates"

@@ -1,4 +1,4 @@
-"""Wubaiji ULTRA L1 Ports, Pluggy SPI & In-Memory Fakes package.
+"""Raylight L1 Ports, Pluggy SPI & In-Memory Fakes package.
 
 Layer invariant:
   - STRICTLY ZERO Qt imports (`PySide6`, `PyQt6`)

@@ -214,7 +214,7 @@ class TutorialViewModel:
             items.append(
                 TutorialDocumentEntry(
                     doc_id="user_manual",
-                    title="雾白纪 ULTRA 用户手册（完整离线版）",
+                    title="Raylight 用户手册（完整离线版）",
                     category="核心手册",
                     path=manual,
                     summary="完整中文用户手册（离线 HTML，可直接在面板或系统浏览器中查阅）",

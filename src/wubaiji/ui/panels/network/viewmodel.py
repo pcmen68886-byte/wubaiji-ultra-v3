@@ -218,7 +218,7 @@ class NetworkViewModel:
         self._sntc_port: int = DEFAULT_SNTC_PORT
         self._sntc_fps: int = 30
         self._mvr_xchange_enabled: bool = False
-        self._mvr_station_name: str = "Wubaiji ULTRA"
+        self._mvr_station_name: str = "Raylight"
         self._pacing_hz: float = float(self._document.metadata.sample_rate or 40.0)
         self._pacing_stats = PacingStatsSnapshot(target_hz=self._pacing_hz)
         self._last_pacing_time_s: float | None = None

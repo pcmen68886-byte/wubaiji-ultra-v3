@@ -3,7 +3,7 @@
 Replaces the legacy custom release scripts with a single clean pipeline driven by
 `packaging/wubaiji_ultra.spec`:
 1. Verifies clean prerequisites (`_wubaiji_core`, `wubaiji_engine3d.dll`, spec, licenses).
-2. Invokes PyInstaller (`--onedir --plain`) to assemble `dist/雾白纪ULTRA/`.
+2. Invokes PyInstaller (`--onedir --plain`) to assemble `dist/Raylight/`.
 3. Enforces the post-freeze Bundle Hygiene Gate (zero GPL, zero debug.pak, zero dev/MIR bloat,
    zero `.bak*`, zero paths > 240 chars, unpacked size budget reporting).
 4. Archives `.pdb` symbols separately into `dist/symbols/` (never distributed to clients).
@@ -45,10 +45,10 @@ DEFAULT_ENGINE3D_PDB = (
 )
 DEFAULT_TIMESTAMP_URL = "http://timestamp.digicert.com"
 
-APP_NAME = "雾白纪ULTRA"
-APP_EXE_NAME = "雾白纪ULTRA.exe"
-DEFAULT_PACK_ID = "Wubaiji.Ultra"
-DEFAULT_PACK_TITLE = "雾白纪 ULTRA"
+APP_NAME = "Raylight"
+APP_EXE_NAME = "Raylight.exe"
+DEFAULT_PACK_ID = "Raylight"
+DEFAULT_PACK_TITLE = "Raylight"
 MAX_PATH_SAFE_CHARS = 240
 DEFAULT_SIZE_BUDGET_MB = 650.0
 VELOPACK_DELTA_MAX_RATIO = 0.10
@@ -614,7 +614,7 @@ def run_pyinstaller_freeze(
 
 
 def default_release_dir(version: str, *, dist_root: Path = DEFAULT_DIST_ROOT) -> Path:
-    """Return canonical plain directory release root `dist/雾白纪ULTRA_vX_Y_Z_plain`."""
+    """Return canonical plain directory release root `dist/Raylight_vX_Y_Z_plain`."""
     return dist_root / f"{APP_NAME}_v{version.replace('.', '_')}_plain"
 
 
@@ -728,7 +728,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--dist-dir",
         type=Path,
         default=None,
-        help="Output release directory (defaults to dist/雾白纪ULTRA_v<version>_plain)",
+        help="Output release directory (defaults to dist/Raylight_v<version>_plain)",
     )
     parser.add_argument("--symbols-dir", type=Path, default=DEFAULT_SYMBOLS_DIR, help="Separate PDB archive root")
     parser.add_argument("--work-dir", type=Path, default=DEFAULT_WORK_DIR, help="PyInstaller scratch work directory")

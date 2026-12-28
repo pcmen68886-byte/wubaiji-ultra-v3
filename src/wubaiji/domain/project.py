@@ -58,7 +58,7 @@ class UndoPatch(msgspec.Struct, frozen=True):
 
 
 class ProjectDocument(msgspec.Struct, frozen=True):
-    """Root immutable Wubaiji ULTRA project document tree (zero QObject, zero IO).
+    """Root immutable Raylight project document tree (zero QObject, zero IO).
 
     Preserves 100% of all 44 legacy `Project` fields and all 33 `_RESTORE_STORES` keys
     without untyped `setattr` bags, plus `unknown_fields` for forward-compatible roundtrips.

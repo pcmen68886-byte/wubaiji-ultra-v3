@@ -1,4 +1,4 @@
-"""Wubaiji ULTRA clean commercial-grade package root."""
+"""Raylight clean commercial-grade package root."""
 
 from __future__ import annotations
 

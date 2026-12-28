@@ -42,7 +42,7 @@ class TutorialPanel(QWidget):
         bar = QHBoxLayout()
         bar.setSpacing(6)
         self._search = SearchFilterBar(
-            "搜索雾白纪 ULTRA 离线手册与章节指南…",
+            "搜索Raylight 离线手册与章节指南…",
             show_count_badge=True,
             parent=self,
         )
@@ -64,7 +64,7 @@ class TutorialPanel(QWidget):
         right_layout = QVBoxLayout(right_host)
         right_layout.setContentsMargins(0, 0, 0, 0)
         self._empty_banner = EmptyStateBanner(
-            "雾白纪 ULTRA 离线文档",
+            "Raylight 离线文档",
             "未找到匹配的离线文档页面，请清空筛选或选择左侧条目。",
             icon_name="book",
             parent=right_host,

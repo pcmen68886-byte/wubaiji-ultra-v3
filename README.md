@@ -1,4 +1,4 @@
-# Wubaiji ULTRA (雾白纪 ULTRA)
+# Raylight (Raylight)
 
 [![Windows CI Gates](https://github.com/georgeteam708-design/wubaiji-ultra-v3/actions/workflows/ci.yml/badge.svg)](https://github.com/georgeteam708-design/wubaiji-ultra-v3/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/89b1f958-2bae-4fa4-9296-8bdb097635e9
 *35-second live desktop capture (Windows 11, hardware DX12): Mode 0 Fantasy → Mode 2 NPR + Soft Kuwahara → Mode 1 2D Plan → 120 Hz FLIP Dual-System Minimal Studio + 8-sector radial wheel → Timeline Atmosphere Musical-Score Mode → Boat Oarsmen + 4-Corner Scene Blend Pad.*
 
 <p align="center">
-  <img src="docs/media/classic_3d_fantasy.webp" alt="Wubaiji ULTRA Classic 3D Construction workspace in DirectX 12 Mode 0 Fantasy Atmospheric twilight" width="100%" />
+  <img src="docs/media/classic_3d_fantasy.webp" alt="Raylight Classic 3D Construction workspace in DirectX 12 Mode 0 Fantasy Atmospheric twilight" width="100%" />
   <br />
   <sub><b>Classic 3D Construction (DirectX 12 Mode 0 — Fantasy Atmospheric)</b> — Real-time glowing 2-Axis water jets across a 4,987-object fountain stage, live 3D property inspector, and the built-in 50-item all-in-one 3D equipment library.</sub>
 </p>
@@ -166,9 +166,9 @@ Choose a planet on startup, open the engineering workbench, or use a free save t
 
 Open **音符卷帘** in the classic timeline to inspect notes alongside the original audio. Select a phrase, ask the local Qwen4 model about the arrangement or preview onset markers and commit them in one undoable edit. See the [workflow guide and model license notes](docs/engineering/CREATIVE_WORKFLOWS.md). Model weights are distributed separately.
 
-## Why Wubaiji ULTRA — Four Core Pillars
+## Why Raylight — Four Core Pillars
 
-Wubaiji ULTRA is grounded in deterministic real-world DMX512 engineering control, yet intentionally moves beyond rigid industrial parameter grids. Its design centers on four pillars:
+Raylight is grounded in deterministic real-world DMX512 engineering control, yet intentionally moves beyond rigid industrial parameter grids. Its design centers on four pillars:
 
 ### 1. Recording-First Choreography, Provenance Musical-Score Timeline & Clip Studio
 Designed to drive real music fountains and live stages reliably while modernizing show authoring:
@@ -178,7 +178,7 @@ Designed to drive real music fountains and live stages reliably while modernizin
 - **Clip Studio Non-Destructive Post-Processing (`Ctrl+8`):** 5-tab inspector backed by deterministic Rust evaluation — timing, 5 run modes (`normal`, `reverse`, `pingpong`, `loop`, `once`), 3 hold modes (`none`, `last_frame`, `last_cycle`), **15 directional fade patterns**, **5 transition strategies**, **6 easing curves**, 1–64 wing groups with **mirror & interleave**, **Live ALC 2.0** water-apex luminaire tracking (blackout-safe `max_brightness=0`), **Move-in-Dry (`干移`)** lookahead nozzle pre-aiming while water is shut off, motor velocity/slew limits, and **Hydraulic Precharge Lead (`预充`)** (honoring explicit `0.0 ms`).
 
 ### 2. Game-Grade Art Direction, Interaction & Tactile Ergonomics
-Traditional show-control consoles stop at dense dark parameter tables. Wubaiji ULTRA applies modern game-UI craft to ergonomics and visual clarity:
+Traditional show-control consoles stop at dense dark parameter tables. Raylight applies modern game-UI craft to ergonomics and visual clarity:
 - **Warm-Ivory Archive Aesthetic:** Single-source light design tokens (`tokens.py` + `stylesheet.py`), chamfered dossier cards, clear typographic hierarchy, and comfortable long-session legibility.
 - **120 Hz Spring Physics & Tactile Controls:** Second-order spring transitions (`SecondOrderDynamics`), the **8-sector liquid-glass radial wheel (`minimalTimelineWheel`)** with continuous radial-distance speed dial (`0.25×–4.0×` with magnetic detents) and 70 px push-through 8-direction sub-ring, direct in-lane Bezier curves, and optional **CC0 Kenney UI sound cues** (strictly muted by default).
 
@@ -223,10 +223,10 @@ Two genuinely distinct workflows live inside one binary, connected by an offline
 
 ## Demo Projects (`examples/`)
 
-Five curated, legally sanitized `.dmxt` v3 (`DMXT3` + Zstandard) showfiles are bundled under the **MIT License** so you can explore Wubaiji ULTRA's 3D stage, timeline choreography, TopView CAD layouts, Signal & Modifier Workshop, and deterministic DMX baking immediately (see [`examples/README.md`](examples/README.md) for headless Python scripts and walkthroughs):
+Five curated, legally sanitized `.dmxt` v3 (`DMXT3` + Zstandard) showfiles are bundled under the **MIT License** so you can explore Raylight's 3D stage, timeline choreography, TopView CAD layouts, Signal & Modifier Workshop, and deterministic DMX baking immediately (see [`examples/README.md`](examples/README.md) for headless Python scripts and walkthroughs):
 
 > [!NOTE]
-> Third-party copyrighted music tracks, personal machine paths, and external third-party asset references are intentionally omitted under MIT. Open any `.dmxt` file in Wubaiji ULTRA (`Ctrl+O`) and optionally attach your own local audio file (`.mp3` / `.wav` / `.flac` / `.ogg`) to play along with music.
+> Third-party copyrighted music tracks, personal machine paths, and external third-party asset references are intentionally omitted under MIT. Open any `.dmxt` file in Raylight (`Ctrl+O`) and optionally attach your own local audio file (`.mp3` / `.wav` / `.flac` / `.ogg`) to play along with music.
 
 | Demo Show (`examples/*.dmxt`) | Size | Fixtures (Types / Groups) | Tracks / Clips | Active Universes | Duration | Highlights |
 | :--- | ---: | :--- | ---: | ---: | ---: | :--- |
@@ -391,7 +391,7 @@ cmake --preset windows-x64-relwithdebinfo
 cmake --build --preset windows-x64-relwithdebinfo --parallel
 ctest --preset windows-x64-relwithdebinfo --output-on-failure
 
-# 4. Launch Wubaiji ULTRA
+# 4. Launch Raylight
 .venv\Scripts\python.exe main.py
 ```
 
@@ -439,7 +439,7 @@ $env:QT_QPA_PLATFORM = "windows"
 
 ## Acknowledgements
 
-Wubaiji ULTRA builds on many open-source libraries, graphics research projects, and community design resources. Full per-component license texts and attributions are maintained in [`LICENSES.md`](LICENSES.md) and [`resources/icons/art_assets/LICENSES.md`](resources/icons/art_assets/LICENSES.md).
+Raylight builds on many open-source libraries, graphics research projects, and community design resources. Full per-component license texts and attributions are maintained in [`LICENSES.md`](LICENSES.md) and [`resources/icons/art_assets/LICENSES.md`](resources/icons/art_assets/LICENSES.md).
 
 ### Direct Dependencies & Integrated Projects
 
@@ -470,7 +470,7 @@ Wubaiji ULTRA builds on many open-source libraries, graphics research projects, 
 
 ### Third-Party Format Interoperability & Trademark Notice
 
-- **Independent Project:** Wubaiji ULTRA is an independent open-source project and is **not** affiliated with, endorsed by, or sponsored by Syncronorm GmbH, Pangolin Laser Systems, DroneForge, or any third-party vendor. `Depence` is a trademark of Syncronorm GmbH; all third-party product names and extensions (`.depence`, `.dfix`, `.ddsf`, `BEYOND` / `SNTC`) belong to their respective owners and are referenced strictly for interoperability.
+- **Independent Project:** Raylight is an independent open-source project and is **not** affiliated with, endorsed by, or sponsored by Syncronorm GmbH, Pangolin Laser Systems, DroneForge, or any third-party vendor. `Depence` is a trademark of Syncronorm GmbH; all third-party product names and extensions (`.depence`, `.dfix`, `.ddsf`, `BEYOND` / `SNTC`) belong to their respective owners and are referenced strictly for interoperability.
 - **Clean-Room Unencrypted XML Interoperability Only:** Built-in `.depence` (import-only) and `.dfix` support is strictly limited to clean-room parsing of **unencrypted** XML / ZIP interchange files. Encrypted third-party containers are cleanly refused with actionable guidance to export open-standard **MVR 1.6 (`.mvr`)**, **GDTF 1.2 (`.gdtf`)**, or unencrypted plain XML instead.
 - **Zero Circumvention & Zero Proprietary Asset Extraction:** This repository contains **zero** decryption keys or encryption circumvention code, **zero** third-party binary 3D mesh/texture extraction (proprietary binary containers are ignored with guidance to import open **FBX**, **glTF/GLB**, or **MVR 1.6** assets), **zero** third-party commercial showfiles, and **zero** copied vendor specifications or icons.
 - **User Responsibility:** Users are responsible for holding valid rights and licenses for any third-party showfiles, music tracks, or media assets they import.

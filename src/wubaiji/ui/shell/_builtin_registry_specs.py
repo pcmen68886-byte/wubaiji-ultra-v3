@@ -56,7 +56,7 @@ STANDALONE_VIEWPORT_GROUP: Final[str] = "独立视口"
 
 @dataclass(frozen=True, slots=True)
 class PanelSpec:
-    """Canonical metadata for one of the 26 Wubaiji ULTRA workbench panels."""
+    """Canonical metadata for one of the 26 Raylight workbench panels."""
 
     panel_id: str
     object_name: str
@@ -554,7 +554,7 @@ class WorkspaceTabSpec:
 
 @dataclass(frozen=True, slots=True)
 class WorkspaceLayoutSpec:
-    """Canonical specification for one of the 6 Wubaiji ULTRA workspace layouts."""
+    """Canonical specification for one of the 6 Raylight workspace layouts."""
 
     layout_id: str
     title: str

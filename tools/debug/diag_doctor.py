@@ -322,7 +322,7 @@ def run_diagnostics(*, repo_root: Path = REPO_ROOT) -> list[DiagnosticCheck]:
 def render_diagnostics_report(checks: Sequence[DiagnosticCheck]) -> str:
     lines = [
         "========================================================================================",
-        " Wubaiji ULTRA v3 — Runtime & Environment Diagnostics Doctor",
+        " Raylight v3 — Runtime & Environment Diagnostics Doctor",
         "========================================================================================",
         f"{'STATUS':<8} {'CHECK ID':<24} {'SUMMARY'}",
         "----------------------------------------------------------------------------------------",
@@ -341,7 +341,7 @@ def render_diagnostics_report(checks: Sequence[DiagnosticCheck]) -> str:
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m tools.debug.diag_doctor",
-        description="Run unified commercial environment & runtime diagnostics for Wubaiji ULTRA v3.",
+        description="Run unified commercial environment & runtime diagnostics for Raylight v3.",
     )
     parser.add_argument("--json", action="store_true", help="Emit structured JSON report to stdout")
     return parser

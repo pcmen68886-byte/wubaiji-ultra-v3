@@ -84,7 +84,7 @@ def build_splash_background(width: int, height: int, ratio: float = 1.0) -> QPix
 class WarmIvorySplash(QWidget):
     """760×460 Warm-Ivory animated startup splash featuring the official light brand emblem."""
 
-    def __init__(self, *, min_show_ms: int = 800, title: str = "雾白纪 ULTRA") -> None:
+    def __init__(self, *, min_show_ms: int = 800, title: str = "Raylight") -> None:
         flags = Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowDoesNotAcceptFocus
         super().__init__(None, flags)
         self.setObjectName("wubaiji_warm_ivory_splash")

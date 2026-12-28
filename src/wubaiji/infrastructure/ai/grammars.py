@@ -533,7 +533,7 @@ def expand_compact_qfpyro(blueprint: Mapping[str, Any]) -> dict[str, Any]:
         "coordinates": "RH_Y_UP_METERS",
         "meta": {
             "title": blueprint["title"],
-            "author": "Wubaiji ULTRA Local AI",
+            "author": "Raylight Local AI",
             "bpm": blueprint["bpm"],
             "duration_s": dur,
             "audio_offset_s": 0.0,

@@ -22,7 +22,7 @@ Instead:
 
 ## Security & Physical Safety Boundaries
 
-雾白纪 ULTRA controls physical DMX-512 / Art-Net 4 / sACN E1.31 / BEYOND stage, fountain, pump, and servo hardware. The following boundaries are hard-enforced by automated AST and contract gates:
+Raylight controls physical DMX-512 / Art-Net 4 / sACN E1.31 / BEYOND stage, fountain, pump, and servo hardware. The following boundaries are hard-enforced by automated AST and contract gates:
 
 ### 1. Physical DMX Hardware Safety
 - **Single Output Boundary (`IDmxTransport`):** Only `infrastructure/dmx/` may open network sockets; UI, plugins, and application services cannot bypass the output pipeline.

@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""Single declarative PyInstaller `--onedir --plain` specification for 雾白纪 ULTRA v3.
+"""Single declarative PyInstaller `--onedir --plain` specification for Raylight v3.
 
 Preserves LGPL dynamic-library swappability (`PySide6`, `PySide6-QtAds`, `PyAV` shared FFmpeg DLLs,
 `libsndfile`, `libsoxr`) with `upx=False`, `strip=False`, single-EXE multi-mode dispatch
@@ -17,9 +17,9 @@ from pathlib import Path
 
 _LOG = logging.getLogger("wubaiji.packaging.spec")
 
-APP_NAME = "雾白纪ULTRA"
-APP_EXE_NAME = "雾白纪ULTRA.exe"
-APP_ID = "Wubaiji.Ultra"
+APP_NAME = "Raylight"
+APP_EXE_NAME = "Raylight.exe"
+APP_ID = "Raylight"
 MAX_PATH_LIMIT = 240
 
 _spec_dir_raw = globals().get("SPECPATH")

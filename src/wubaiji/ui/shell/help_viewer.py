@@ -53,7 +53,7 @@ class HelpViewer:
             _LOG.warning("User manual not found under %s", self._repo_root / USER_MANUAL_REL)
             return False
         if embedded:
-            self.show_embedded_doc(path, title="雾白纪 ULTRA 用户手册")
+            self.show_embedded_doc(path, title="Raylight 用户手册")
             return True
         return self.open_in_browser(path)
 

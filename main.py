@@ -1,4 +1,4 @@
-"""Production entrypoint for 雾白纪 ULTRA (v3 Clean Architecture).
+"""Production entrypoint for Raylight (v3 Clean Architecture).
 
 Bootstraps structured logging and delegates directly to `wubaiji.app.main`.
 Strictly ZERO `tools/` imports, ZERO PyQt6 imports, ZERO runtime monkey-patching.

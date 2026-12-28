@@ -1,4 +1,4 @@
-# 雾白纪 ULTRA (Wubaiji ULTRA)
+# Raylight (Raylight)
 
 [![Windows CI Gates](https://github.com/georgeteam708-design/wubaiji-ultra-v3/actions/workflows/ci.yml/badge.svg)](https://github.com/georgeteam708-design/wubaiji-ultra-v3/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/89b1f958-2bae-4fa4-9296-8bdb097635e9
 *35 秒 Windows 11 硬件 DX12 实机录屏：Mode 0 幻想水景 → Mode 2 风格化 NPR + 绘本笔触 → Mode 1 2D 平面 → 120Hz FLIP 双系统切入极简 AI 创作台与 8 扇区液态玻璃轮盘 → 时间线氛围乐谱模式 → Boat Oarsmen 舞台与 4 角场景混合板。*
 
 <p align="center">
-  <img src="docs/media/classic_3d_fantasy.webp" alt="雾白纪 ULTRA 经典 3D 建造工作区 — DirectX 12 Mode 0 幻想大气夜景" width="100%" />
+  <img src="docs/media/classic_3d_fantasy.webp" alt="Raylight 经典 3D 建造工作区 — DirectX 12 Mode 0 幻想大气夜景" width="100%" />
   <br />
   <sub><b>3D 建造工作区（DirectX 12 Mode 0 · 幻想大气）</b>——4,987 个场景对象的实时二维数控水柱与灯光、同步三维属性面板，以及开箱即用的一体化 50 项三维组件库。</sub>
 </p>
@@ -170,7 +170,7 @@ https://github.com/user-attachments/assets/89b1f958-2bae-4fa4-9296-8bdb097635e9
 
 ## 四大核心优势与设计特色
 
-雾白纪 ULTRA 扎根于真实 DMX512 演艺工程控制，同时主动跳出传统工业软件的枯燥参数表格。其整体设计围绕四大支柱展开：
+Raylight 扎根于真实 DMX512 演艺工程控制，同时主动跳出传统工业软件的枯燥参数表格。其整体设计围绕四大支柱展开：
 
 ### 1. 面向真实项目控制：实时录制编曲、乐谱级氛围时间线与 Clip 工坊
 为真实音乐喷泉与大型舞台演出提供确定性播控，同时革新繁琐的手工逐帧编曲方式：
@@ -180,12 +180,12 @@ https://github.com/user-attachments/assets/89b1f958-2bae-4fa4-9296-8bdb097635e9
 - **Clip 处理无损后处理管线（`Ctrl+8`）**：5 标签检视器 + Rust 确定性实时求值——时序、5 种运行模式（`normal` / `reverse` / `pingpong` / `loop` / `once`）、3 种保持模式（`none` / `last_frame` / `last_cycle`）、**15 种方向淡入淡出**、**5 种过渡策略**、**6 种缓动曲线**、1–64 翼块分组（含**镜像翼块**与**交错分组**）、**Live ALC 2.0** 水峰灯跟踪（严格遵守 `max_brightness=0` 全黑安全不变式）、停水提前预对准的**干移（Move-in-Dry）**、电机速度/角速度限制，以及严格保留显式 `0.0 ms` 的**水泵预充（Hydraulic Precharge）**。
 
 ### 2. 游戏级美术规范、交互动效与触觉人体工学
-传统工程控制台大多止步于黑灰密集表单。雾白纪 ULTRA 在视觉规范与交互手感上坚持现代游戏级标准：
+传统工程控制台大多止步于黑灰密集表单。Raylight 在视觉规范与交互手感上坚持现代游戏级标准：
 - **统一暖象牙档案美学**：单一设计 Token（`tokens.py` + `stylesheet.py`）、切角档案卡片与克制的高可读浅色工作台，长时间编排不易视觉疲劳。
 - **120 Hz 二阶弹簧物理与液态玻璃轮盘**：基于 `SecondOrderDynamics` 的流畅物理过渡、**8 扇区液态玻璃径向轮盘（`minimalTimelineWheel`）**（含 `0.25×–4.0×` 径向磁吸无级调速与外推 70 px 展开的 8 方向二级环）、轨内直接贝塞尔包络操控，以及默认静音、可按需开启的 **CC0 Kenney 交互音效**。
 
 ### 3. 开箱即用的一体化 3D 设备库与风格化虚拟舞台（大幅降低 Depence 式上手门槛）
-相比 Depence 等重型商业预演套件，雾白纪 ULTRA 从设备建库到创意玩法都为极速上手与高自由度虚拟创作重新设计：
+相比 Depence 等重型商业预演套件，Raylight 从设备建库到创意玩法都为极速上手与高自由度虚拟创作重新设计：
 - **内置一体化默认 3D 设备库（零拼接、零调水、机械灯随喷嘴摆动）**：内置 3D 组件库（`29` 个自研设备档案 + `11` 类舞台配套组件，并自动并入当前工程自定义设备）中的每一台设备均为**预调校的一体化完整组件**：
   - **无需多部件拼接**：不必手动组装底座、立管、电机、喷嘴与灯头；
   - **无需手动调水态参数**：水柱形态、压差曲线与雾化特征出厂即已完成物理校准；
@@ -228,7 +228,7 @@ https://github.com/user-attachments/assets/89b1f958-2bae-4fa4-9296-8bdb097635e9
 仓库内置 5 个经合规脱敏与清洗的 **MIT 开源 `.dmxt` v3（`DMXT3` + Zstandard）演示工程**，下载即可立即体验 3D 舞台预演、多轨时间线编曲、TopView 二维布局、信号修改器工坊与 Rust 确定性烘焙（无头加载脚本与操作指引见 [`examples/README.md`](examples/README.md)）：
 
 > [!NOTE]
-> 为严格遵守 MIT 开源与版权合规要求，全部示例工程均已移除第三方受版权保护的音频文件与本地路径引用。在雾白纪 ULTRA 中按 `Ctrl+O` 打开任意 `.dmxt` 工程后，可在时间线顶部自由挂载本地音乐文件（`.mp3` / `.wav` / `.flac` / `.ogg`）同步播放。
+> 为严格遵守 MIT 开源与版权合规要求，全部示例工程均已移除第三方受版权保护的音频文件与本地路径引用。在Raylight 中按 `Ctrl+O` 打开任意 `.dmxt` 工程后，可在时间线顶部自由挂载本地音乐文件（`.mp3` / `.wav` / `.flac` / `.ogg`）同步播放。
 
 | 演示工程（`examples/*.dmxt`） | 体积 | 设备数（类型 / 组） | 轨道 / 片段 | 活跃域 | 时长 | 核心演示内容 |
 | :--- | ---: | :--- | ---: | ---: | ---: | :--- |
@@ -441,7 +441,7 @@ $env:QT_QPA_PLATFORM = "windows"
 
 ## 致谢与开源参考
 
-雾白纪 ULTRA 的实现离不开众多优秀的开源项目、图形学算法研究与社区设计资源。在此向以下上游项目及作者致以诚挚感谢（完整逐项许可文本与署名表见 [`LICENSES.md`](LICENSES.md) 与 [`resources/icons/art_assets/LICENSES.md`](resources/icons/art_assets/LICENSES.md)）：
+Raylight 的实现离不开众多优秀的开源项目、图形学算法研究与社区设计资源。在此向以下上游项目及作者致以诚挚感谢（完整逐项许可文本与署名表见 [`LICENSES.md`](LICENSES.md) 与 [`resources/icons/art_assets/LICENSES.md`](resources/icons/art_assets/LICENSES.md)）：
 
 ### 直接依赖与集成的开源项目
 
@@ -472,7 +472,7 @@ $env:QT_QPA_PLATFORM = "windows"
 
 ### 第三方格式互操作与版权免责声明
 
-- **独立开源项目**：**雾白纪 ULTRA** 是独立的开源软件项目，与 Syncronorm GmbH、Pangolin Laser Systems、DroneForge 或任何第三方商业厂商不存在隶属、赞助或授权合作关系。`Depence` 为 Syncronorm GmbH 的商标；文中提及的外部产品名及文件扩展名（`.depence`、`.dfix`、`.ddsf`、`BEYOND` / `SNTC`）均归其各自权利人所有，仅用于说明数据互操作目标。
+- **独立开源项目**：**Raylight** 是独立的开源软件项目，与 Syncronorm GmbH、Pangolin Laser Systems、DroneForge 或任何第三方商业厂商不存在隶属、赞助或授权合作关系。`Depence` 为 Syncronorm GmbH 的商标；文中提及的外部产品名及文件扩展名（`.depence`、`.dfix`、`.ddsf`、`BEYOND` / `SNTC`）均归其各自权利人所有，仅用于说明数据互操作目标。
 - **仅限未加密 XML 洁净室互操作**：内置 `.depence`（只读导入）与 `.dfix` 解析器严格限定于**未加密** XML / ZIP 交换文件的洁净室读取。遇到已加密的第三方容器时将直接拒绝并提示用户改用开放标准 **MVR 1.6 (`.mvr`)**、**GDTF 1.2 (`.gdtf`)** 或未加密纯 XML 进行导出交换。
 - **零加密规避、零专有资产提取**：本开源仓库**不包含**任何解密密钥或加密规避代码、**不执行**任何第三方二进制 3D 网格/贴图容器提取（遇到专有二进制资产包时将忽略并提示改用开放 **FBX**、**glTF/GLB** 或 **MVR 1.6** 格式导入）、**不包含**任何第三方商业示例工程、亦**不包含**任何复制的厂商规范文档或图标。
 - **用户合规责任**：用户须自行确保对其导入或转换的任何第三方工程文件、音乐曲目及媒体资产拥有合法的版权与使用授权。

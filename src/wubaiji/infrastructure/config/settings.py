@@ -190,7 +190,7 @@ class BackupPolicySettings(BaseModel):
 
 
 class AppSettings(BaseSettings):
-    """Single source of truth for Wubaiji ULTRA user/workbench preferences."""
+    """Single source of truth for Raylight user/workbench preferences."""
 
     model_config = SettingsConfigDict(
         env_prefix="WUBAIJI_",

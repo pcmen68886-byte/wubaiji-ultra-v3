@@ -1,4 +1,4 @@
-"""Exact v2.0.0 9-item top-level menu bar builder for Wubaiji ULTRA.
+"""Exact v2.0.0 9-item top-level menu bar builder for Raylight.
 
 Canonical v2 top-level menu ordering:
 `设置(&S)` | `文件(&F)` | `编辑(&E)` | `视图(&V)` | `面板(&P)` | `传输(&T)` | `网络(&N)` | `AI(&A)` | `帮助(&H)`
@@ -281,7 +281,7 @@ class MenuBarBuilder:
         self._add_action(menu, "help.tutorial_panel", "教程与参考指南面板…", tabler_icon="help-circle")
         self._add_action(menu, "help.shortcuts", "键盘快捷键参考", tabler_icon="keyboard", shortcut_hint="F1")
         menu.addSeparator()
-        self._add_action(menu, "help.about", "关于雾白纪 ULTRA 与开源许可…", icon_key="about")
+        self._add_action(menu, "help.about", "关于Raylight 与开源许可…", icon_key="about")
 
     def set_panel_action_checked(self, panel_id: str, visible: bool) -> None:
         act = self.panel_actions.get(panel_id)

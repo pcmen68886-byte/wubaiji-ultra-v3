@@ -40,7 +40,7 @@ jobs:
         run: uv run python -m tools.release.build_release --without-xess3
       - uses: actions/upload-artifact@v4
         with:
-          name: wubaiji-ultra-windows-x64
+          name: raylight-windows-x64
           path: |
             dist/**
             !dist/symbols/**

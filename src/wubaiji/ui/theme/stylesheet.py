@@ -111,7 +111,7 @@ def build_master_stylesheet(
     scroll_hover = g["scroll_hover"]
     track_rail = g["track_rail"]
 
-    return f"""/* Wubaiji ULTRA Master QSS — variant={tk.variant}, dpi={round(tk.dpi_percent)}% */
+    return f"""/* Raylight Master QSS — variant={tk.variant}, dpi={round(tk.dpi_percent)}% */
 QWidget {{
     background-color: {root_bg};
     color: {ink};

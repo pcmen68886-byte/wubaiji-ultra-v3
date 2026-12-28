@@ -1,4 +1,4 @@
-"""Commercial software engineering governance gates for Wubaiji ULTRA v3."""
+"""Commercial software engineering governance gates for Raylight v3."""
 
 from __future__ import annotations
 

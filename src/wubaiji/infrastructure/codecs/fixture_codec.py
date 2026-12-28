@@ -1,7 +1,7 @@
 """Headless fixture package codecs: unencrypted `.dfix`, Patch `.csv`, and Open Fixture Library (`.ofl`).
 
 Trademark & Legal Notice:
-  `Depence` is a trademark of Syncronorm GmbH. Wubaiji ULTRA (`wubaiji`) is an independent
+  `Depence` is a trademark of Syncronorm GmbH. Raylight (`wubaiji`) is an independent
   open-source project and is not affiliated with, endorsed by, or sponsored by Syncronorm GmbH.
   `.dfix` support is strictly limited to clean-room parsing/writing of **unencrypted** plain ZIP,
   plain XML, or JSON fixture definitions; encrypted third-party `.dfix` archives are rejected

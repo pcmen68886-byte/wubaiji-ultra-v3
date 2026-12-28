@@ -68,7 +68,7 @@ class AIAssistantPanel(QWidget):
         wlay.setContentsMargins(8, 8, 8, 8)
         wlay.setSpacing(6)
         self._welcome_banner = EmptyStateBanner(
-            "雾白纪 AI 创作助手",
+            "Raylight AI 创作助手",
             "选择下方快捷指令，或输入局部灯水效果生成 / Clip 精调需求",
             icon_name="message-chatbot",
             icon_size=28,

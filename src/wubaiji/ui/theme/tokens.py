@@ -1,4 +1,4 @@
-"""Single source of truth for Wubaiji ULTRA visual theme, typography, DPI, and FLIP tokens.
+"""Single source of truth for Raylight visual theme, typography, DPI, and FLIP tokens.
 
 STRICTLY ZERO Qt imports so Tier-1 unit tests and headless tooling can import all palettes,
 typography stacks, elevation levels, and DPI scaling helpers without instantiating Qt.

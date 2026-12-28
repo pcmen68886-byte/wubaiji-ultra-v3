@@ -1,4 +1,4 @@
-"""Wubaiji ULTRA UI theme system: tokens, master QSS, painting, fonts, icons, and motion."""
+"""Raylight UI theme system: tokens, master QSS, painting, fonts, icons, and motion."""
 
 from __future__ import annotations
 

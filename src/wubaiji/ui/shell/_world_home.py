@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QAbstractButton, QHBoxLayout, QSizePolicy, QVBoxLa
 
 from wubaiji.infrastructure.world_environments import WORLDS
 from wubaiji.ui.theme.icons import load_tabler_icon, resolve_repo_root
-from wubaiji.ui.theme.painting import mono_font, ui_font
+from wubaiji.ui.theme.painting import ui_font
 from wubaiji.ui.theme.tokens import RHINE_PALETTE
 
 _CENTER = Qt.AlignmentFlag.AlignCenter
@@ -260,10 +260,7 @@ class WorldHome(Surface):
             p.fillRect(0, 0, 6, 51, tone("accent"))
             p.setPen(tone("ink"))
             p.setFont(ui_font(19, bold=True))
-            p.drawText(20, 5, 180, 50, _LEFT, "雾白纪")
-            p.setPen(tone("accent"))
-            p.setFont(mono_font(10, bold=True))
-            p.drawText(115, 10, 94, 43, _LEFT, "ULTRA")
+            p.drawText(20, 5, 180, 50, _LEFT, "Raylight")
             p.setPen(tone("muted"))
             p.setFont(ui_font(9))
             text = p.fontMetrics().elidedText(self.title, Qt.TextElideMode.ElideMiddle, max(1, self.width() - 235))

@@ -1,4 +1,4 @@
-"""Wubaiji ULTRA L2 Application package: headless services, commands, selection & CompositionRoot.
+"""Raylight L2 Application package: headless services, commands, selection & CompositionRoot.
 
 Layer invariants:
   - STRICTLY ZERO Qt imports (`PySide6`, `PyQt6`, `wubaiji.ui`)

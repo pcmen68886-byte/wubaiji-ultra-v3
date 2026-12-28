@@ -132,7 +132,7 @@ class _McpDispatcher:
         doc = self.doc
         active_prog = doc.active_program()
         return {
-            "application": "Wubaiji ULTRA v3",
+            "application": "Raylight v3",
             "revision": self._revision_str(),
             "patch_rev": doc.patch_rev,
             "dirty": self._svc.session.is_dirty,

@@ -1,7 +1,7 @@
 """Clean-room headless parser for unencrypted `.depence` ZIP / plain XML interchange (`IFormatCodec`).
 
 Trademark & Legal Notice:
-  `Depence` is a trademark of Syncronorm GmbH. Wubaiji ULTRA (`wubaiji`) is an independent
+  `Depence` is a trademark of Syncronorm GmbH. Raylight (`wubaiji`) is an independent
   open-source project and is not affiliated with, endorsed by, or sponsored by Syncronorm GmbH.
   This codec performs clean-room parsing of **unencrypted**, user-owned plain ZIP or plain XML
   files only. It does **not** decrypt encrypted third-party archives and does **not** extract
@@ -131,7 +131,7 @@ def read_zip_entry_bytes(
         validate_zip_member_info(info, max_bytes=max_bytes)
         if info.flag_bits & 0x1:
             raise ValueError(
-                f"Encrypted archive entry {entry!r} is not supported: Wubaiji ULTRA does not decrypt "
+                f"Encrypted archive entry {entry!r} is not supported: Raylight does not decrypt "
                 "encrypted proprietary .depence/.dfix archives. Export open-standard MVR 1.6 (.mvr) / "
                 "GDTF 1.2 (.gdtf) or unencrypted plain XML instead."
             )
@@ -1067,7 +1067,7 @@ class DepenceCodec:
                 if skipped_proprietary:
                     warnings.append(
                         "Skipped proprietary binary 3D/resource container(s) "
-                        f"({', '.join(skipped_proprietary)}); Wubaiji ULTRA does not extract "
+                        f"({', '.join(skipped_proprietary)}); Raylight does not extract "
                         "third-party proprietary models or textures. Import open-standard "
                         "FBX, glTF/GLB, or MVR 1.6 assets instead."
                     )

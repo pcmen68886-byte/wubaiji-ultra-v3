@@ -1,4 +1,4 @@
-"""Wubaiji ULTRA L0 Pure Domain package.
+"""Raylight L0 Pure Domain package.
 
 Layer invariant:
   - STRICTLY ZERO Qt imports (`PySide6`, `PyQt6`)
