@@ -14,6 +14,8 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 120
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,3 +47,15 @@ jobs:
             dist/**
             !dist/symbols/**
           if-no-files-found: error
+      - name: Publish downloadable release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = Get-ChildItem dist -Recurse -Filter Raylight.exe | Select-Object -First 1
+          if (-not $exe) { throw "Raylight.exe not found under dist" }
+          7z a -tzip Raylight-windows-x64.zip $exe.Directory.FullName
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release create "raylight-build-${{ github.run_number }}" Raylight-windows-x64.zip `
+            --title "Raylight build ${{ github.run_number }}" --latest `
+            --notes "Unsigned Windows x64 build of commit ${{ github.sha }}. Unzip everything, then run Raylight.exe."
