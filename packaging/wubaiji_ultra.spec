@@ -452,6 +452,7 @@ if "Analysis" in globals():
         + collect_submodules("wubaiji.ui.panels")
         + collect_submodules("_wubaiji_core")
         + collect_submodules("mcp", filter=lambda name: not name.startswith("mcp.cli"))
+        + collect_submodules("uvicorn")
     )
     all_datas = collect_declared_datas(copy_metadata_fn=copy_metadata)
     all_datas.extend(collect_data_files("mcp"))

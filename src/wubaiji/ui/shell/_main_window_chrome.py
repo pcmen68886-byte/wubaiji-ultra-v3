@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 
 from wubaiji.domain.enums import UiMode, Visual3DMode
 from wubaiji.ui.dialogs import FixtureProfileDialog
+from wubaiji.ui.shell.ai_connect import show_ai_connect_dialog
 from wubaiji.ui.theme.fonts import build_editor_ivory_palette, install_brand_fonts
 from wubaiji.ui.theme.icons import load_app_icon
 from wubaiji.ui.theme.stylesheet import set_widget_semantic_props
@@ -201,14 +202,9 @@ def open_micro_sculpt_for_selection(ctx: Any, parent: QWidget) -> Any:
 
 
 def show_mcp_status_dialog(ctx: Any, parent: QWidget) -> None:
-    """Display FastMCP runtime status message box."""
-    mcp_runtime = getattr(ctx, "mcp_runtime", None)
-    if mcp_runtime is not None and hasattr(mcp_runtime, "list_tool_names"):
-        count = len(mcp_runtime.list_tool_names())
-        msg = f"内嵌 FastMCP 服务已就绪\n已注册工具数: {count}\n启动命令: wubaiji --mcp"
-    else:
-        msg = "FastMCP 服务尚未初始化。"
-    QMessageBox.information(parent, "FastMCP 工具服务状态", msg)
+    """Open the one-step AI assistant (MCP) connection dialog."""
+    if show_ai_connect_dialog(ctx, parent) is None:
+        QMessageBox.information(parent, "连接 AI 助手", "MCP 服务尚未初始化。")
 
 
 def build_shortcuts_reference_dialog(parent: QWidget) -> QDialog:

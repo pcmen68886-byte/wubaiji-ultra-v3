@@ -85,6 +85,10 @@ class WubaijiMcpRuntime:
         self._server, self._dispatcher = create_mcp_server(services, name=name, version=version)
 
     @property
+    def services(self) -> McpRuntimeServices:
+        return self._services
+
+    @property
     def server(self) -> MCPServer:
         return self._server
 

@@ -273,7 +273,7 @@ class MenuBarBuilder:
         self._add_action(menu, "ai.open_assistant", "打开 AI 助手面板", tabler_icon="message-chatbot")
         self._add_action(menu, "ai.micro_sculpt", "选区 AI 微调雕塑…", tabler_icon="wand")
         self._add_action(menu, "ai.provider_settings", "AI 模型与连接设置…", tabler_icon="brain")
-        self._add_action(menu, "ai.mcp_status", "FastMCP 工具服务信息…", tabler_icon="plug-connected")
+        self._add_action(menu, "ai.mcp_status", "连接 AI 助手 (MCP)…", tabler_icon="plug-connected")
 
     def _build_help_menu(self, menu: QMenu) -> None:
         self.menus["help"] = menu
