@@ -1080,6 +1080,9 @@ void EngineSession::apply_visual_objects_locked(const nlohmann::json& arg, const
                 pr.fov_deg = 45.0f;
             }
             pr.fov_deg = std::clamp(pr.fov_deg, 5.0f, 150.0f);
+            if (const auto body = row.find("body_m"); body != row.end() && body->is_array()) {
+                pr.body_size = glm::clamp(parse_visual_vec3(*body, pr.body_size), glm::vec3(0.1f), glm::vec3(3.0f));
+            }
             pr.throw_distance = std::clamp(row.value("throw_distance", 40.0f), 0.5f, 1000.0f);
             pr.show_frustum = row.value("show_frustum", true);
             pr.params.lens_shift_h = std::clamp(row.value("lens_shift_h", 0.0f), -1.0f, 1.0f);

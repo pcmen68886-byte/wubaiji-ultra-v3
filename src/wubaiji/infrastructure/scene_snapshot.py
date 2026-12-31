@@ -13,6 +13,7 @@ import msgspec
 
 from wubaiji.domain.project import ProjectDocument
 from wubaiji.infrastructure._wb3d_wire import Wb3dWireCodec
+from wubaiji.infrastructure.device_library import ProjectorModel, projector_models
 from wubaiji.infrastructure.world_maps import piece_uri, scenery, world_key
 
 type Row = dict[str, Any]
@@ -210,6 +211,17 @@ def _calibration_card(*, waterscreen: bool, compact: bool) -> str:
     return msgspec.json.encode(payload).decode("ascii")
 
 
+def _with_machine(params: str, machine: ProjectorModel) -> str:
+    payload: Row = msgspec.json.decode(params)
+    payload.update(
+        lumens=machine.lumens,
+        aspect=machine.aspect,
+        throw_ratio=machine.throw_ratio,
+        body_m=[value / 1000 for value in machine.body_mm],
+    )
+    return msgspec.json.encode(payload).decode("ascii")
+
+
 def _project_assets(rows: Rows, project_file: str | None) -> tuple[Rows, Rows, tuple[str, ...]]:
     models: list[Row] = []
     objects: list[Row] = []
@@ -247,7 +259,10 @@ def _project_assets(rows: Rows, project_file: str | None) -> tuple[Rows, Rows, t
             elif isinstance(component, str) and component in roles:
                 kind, role = roles[component]
                 if component in _DISPLAYS:
-                    item["params_json"] = _calibration_card(waterscreen=component == "waterscreen_arc", compact=compact)
+                    params = _calibration_card(waterscreen=component == "waterscreen_arc", compact=compact)
+                    if component == "projector" and (machine := projector_models().get(str(row.get("device", "")))):
+                        params = _with_machine(params, machine)
+                    item["params_json"] = params
                 objects.append({**item, "kind": kind, "role": role, "water_reflection_enabled": False})
             else:
                 raise ValueError("unknown-component")

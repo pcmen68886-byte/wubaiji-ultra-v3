@@ -10,6 +10,7 @@ import msgspec
 from wubaiji.domain.dmx import DMX_CHANNELS_PER_UNIVERSE
 from wubaiji.domain.fixtures import FixtureInstance, FixtureProfile
 from wubaiji.domain.project import ProjectDocument
+from wubaiji.infrastructure.device_library import stage_profiles
 from wubaiji.infrastructure.scene_snapshot import MAX_VIRTUAL_FILL_POINTS
 
 from .catalog import AUXILIARY_BY_KEY, load_builtin_device_cards
@@ -42,6 +43,8 @@ def _profile(doc: ProjectDocument, effects: Any, profile_id: str) -> FixtureProf
         for profile in library_profiles(doc, effects):
             if profile.id == profile_id:
                 return profile
+        if stage := stage_profiles().get(profile_id):
+            return stage
         for card in load_builtin_device_cards():
             if card.card_id == profile_id:
                 return FixtureProfile(
@@ -156,9 +159,12 @@ class WorldBuilder:
             if enabled + len(points) > MAX_VIRTUAL_FILL_POINTS:
                 raise ValueError(f"同时启用的虚拟补光点最多为 {MAX_VIRTUAL_FILL_POINTS} 个。")
         first = len(env.scene_assets) + len(env.virtual_fill_points) + 1
-        ids = tuple(f"aux_{component}_{uuid.uuid4().hex}" for _ in points)
+        ids = tuple(f"aux_{component.replace(':', '_')}_{uuid.uuid4().hex}" for _ in points)
+        # "projector:<model>" places an ordinary projector that remembers which machine it is.
+        kind, _, device = component.partition(":")
+        extra = {"device": device} if device else {}
         entries = tuple(
-            {"id": key, "component": component, "name": f"{spec.label} #{i}", "position": list(point)}
+            {"id": key, "component": kind, "name": f"{spec.label} #{i}", "position": list(point), **extra}
             for i, (key, point) in enumerate(zip(ids, points, strict=True), first)
         )
         if component == "fill":

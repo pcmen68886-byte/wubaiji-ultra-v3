@@ -41,6 +41,8 @@ from wubaiji.ports.registries import CodecDescriptor, CodecExportResult, CodecIm
 
 _DEFAULT_DFIX_FAMILIES: Final[dict[str, str]] = {
     "moving": "moving_head",
+    "strip": "bar",
+    "washer": "bar",
     "wash": "par",
     "par": "par",
     "beam": "beam",

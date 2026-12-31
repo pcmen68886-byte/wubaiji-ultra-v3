@@ -116,6 +116,7 @@ struct VideoProjectorRenderable {
     glm::vec3 rotation_deg{0.0f};
     float fov_deg = 45.0f;
     float aspect = 16.0f / 9.0f;
+    glm::vec3 body_size{0.50f, 0.22f, 0.55f}; // chassis width, height, length in metres
     float throw_distance = 40.0f;
     bool show_frustum = true;
     ProjectorGpuParams params{};

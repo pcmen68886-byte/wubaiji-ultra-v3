@@ -134,6 +134,7 @@ add_library(wubaiji_engine3d_core STATIC
     ${WUBAIJI_TP}/meshoptimizer-v1.0/indexgenerator.cpp
     ${WUBAIJI_TP}/meshoptimizer-v1.0/simplifier.cpp
     src/scene/airburst_cap_mesh.cpp
+    src/scene/device_meshes.cpp
     src/scene/ocean_level.cpp
     src/scene/ocean_spectrum.cpp
     src/scene/scene_assets.cpp

@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Final
 
+from wubaiji.infrastructure.device_library import projector_models, stage_profiles
 from wubaiji.ui.theme.icons import resolve_repo_root
 
 SHELF_CATEGORIES: Final[tuple[tuple[str, str], ...]] = (
@@ -41,6 +42,10 @@ FAMILY_LABELS: Final[dict[str, str]] = {
     "hollow_jet": "中空射流",
     "luminaire": "水下灯具",
     "lift_luminaire": "升降灯具",
+    "moving_head": "摇头灯",
+    "par": "帕灯",
+    "bar": "灯条",
+    "strobe": "频闪灯",
     "water_film": "水膜喷头",
     "water_curtain": "水帘",
     "water_flame": "水火交融",
@@ -63,6 +68,10 @@ FAMILY_DEFAULT_MODEL: Final[dict[str, str]] = {
 FAMILY_SHELF_MAP: Final[dict[str, str]] = {
     "luminaire": "light",
     "lift_luminaire": "light",
+    "moving_head": "light",
+    "par": "light",
+    "bar": "light",
+    "strobe": "light",
     "water_curtain": "waterscreen",
     "water_film": "waterscreen",
     "mist": "waterscreen",
@@ -77,6 +86,10 @@ FAMILY_ICON_MAP: Final[dict[str, str]] = {
     "hollow_jet": "droplet",
     "luminaire": "bulb",
     "lift_luminaire": "bulb",
+    "moving_head": "bulb",
+    "par": "bulb",
+    "bar": "bulb",
+    "strobe": "bulb",
     "water_film": "wave-sine",
     "water_curtain": "wave-sine",
     "water_flame": "flame",
@@ -257,7 +270,25 @@ AUXILIARY_COMPONENTS: Final[tuple[AuxiliaryComponentCard, ...]] = (
     ),
 )
 
-AUXILIARY_BY_KEY: Final[dict[str, AuxiliaryComponentCard]] = {c.key: c for c in AUXILIARY_COMPONENTS}
+PROJECTOR_COMPONENTS: Final[tuple[AuxiliaryComponentCard, ...]] = tuple(
+    AuxiliaryComponentCard(
+        f"projector:{model.id}",
+        model.name,
+        "projection",
+        "投影与屏幕",
+        "projection",
+        "projector_add",
+        "video",
+        "投影",
+        "status_info",
+        f"{model.lumens:,} 流明 · 机身 {model.body_mm[0]}×{model.body_mm[1]}×{model.body_mm[2]} mm",
+    )
+    for model in projector_models().values()
+)
+
+AUXILIARY_BY_KEY: Final[dict[str, AuxiliaryComponentCard]] = {
+    c.key: c for c in (*AUXILIARY_COMPONENTS, *PROJECTOR_COMPONENTS)
+}
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -425,6 +456,27 @@ def _append_registry_demo_cards(
         )
 
 
+def _append_stage_cards(cards: list[Scene3DDeviceCard]) -> None:
+    for profile in stage_profiles().values():
+        family = profile.family
+        cards.append(
+            Scene3DDeviceCard(
+                card_id=profile.id,
+                name=profile.name,
+                family_id=family,
+                family_label=FAMILY_LABELS.get(family, family),
+                shelf_category=FAMILY_SHELF_MAP.get(family, "light"),
+                channel_count=profile.effective_channel_count(),
+                channels=profile.channels,
+                model_id="",
+                thumbnail_path="",
+                status_badge="灯库",
+                icon_name=FAMILY_ICON_MAP.get(family, "bulb"),
+                description=f"{FAMILY_LABELS.get(family, family)} · {profile.effective_channel_count()} 通道",
+            )
+        )
+
+
 @lru_cache(maxsize=2)
 def load_builtin_device_cards(engine3d_dir: str | None = None) -> tuple[Scene3DDeviceCard, ...]:
     """Load and sort canonical physical fountain & light device cards from `resources/engine3d/`."""
@@ -438,6 +490,7 @@ def load_builtin_device_cards(engine3d_dir: str | None = None) -> tuple[Scene3DD
 
     cards = _build_cards_from_bindings(base, thumbs, sig_models, family_reqs)
     _append_registry_demo_cards(cards, base, thumbs)
+    _append_stage_cards(cards)
 
     # Sort verified thumbnail cards first so the opening construction gallery matches v2_construction.png
     priority_order = ("airburst", "two_axis_jet", "fan_jet", "axial_vario", "three_axis_fan", "luminaire")
@@ -461,6 +514,7 @@ __all__ = [
     "FAMILY_ICON_MAP",
     "FAMILY_LABELS",
     "FAMILY_SHELF_MAP",
+    "PROJECTOR_COMPONENTS",
     "SHELF_CATEGORIES",
     "AuxiliaryComponentCard",
     "Scene3DDeviceCard",

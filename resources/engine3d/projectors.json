@@ -1,0 +1,186 @@
+{
+ "schema": "raylight-projectors/1",
+ "note": "Figures from Barco product pages and spec sheets; default lens 1.25-1.6:1 (modelled at 1.4).",
+ "projectors": [
+  {
+   "id": "barco-udm-w15",
+   "name": "Barco UDM-W15",
+   "lumens": 15000,
+   "aspect": 1.6,
+   "body_mm": [
+    540,
+    339,
+    725
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udm-4k15",
+   "name": "Barco UDM-4K15",
+   "lumens": 15000,
+   "aspect": 1.6,
+   "body_mm": [
+    540,
+    339,
+    725
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udm-w19",
+   "name": "Barco UDM-W19",
+   "lumens": 20000,
+   "aspect": 1.6,
+   "body_mm": [
+    540,
+    339,
+    725
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udm-w22",
+   "name": "Barco UDM-W22",
+   "lumens": 22000,
+   "aspect": 1.6,
+   "body_mm": [
+    540,
+    339,
+    725
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udm-4k22",
+   "name": "Barco UDM-4K22",
+   "lumens": 22000,
+   "aspect": 1.6,
+   "body_mm": [
+    540,
+    339,
+    725
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udm-4k30",
+   "name": "Barco UDM-4K30",
+   "lumens": 27000,
+   "aspect": 1.6,
+   "body_mm": [
+    540,
+    339,
+    725
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udx-4k22",
+   "name": "Barco UDX-4K22",
+   "lumens": 21000,
+   "aspect": 1.6,
+   "body_mm": [
+    660,
+    350,
+    830
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udx-w26",
+   "name": "Barco UDX-W26",
+   "lumens": 26000,
+   "aspect": 1.6,
+   "body_mm": [
+    660,
+    350,
+    830
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udx-4k26",
+   "name": "Barco UDX-4K26",
+   "lumens": 26000,
+   "aspect": 1.6,
+   "body_mm": [
+    660,
+    350,
+    830
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udx-w32",
+   "name": "Barco UDX-W32",
+   "lumens": 32000,
+   "aspect": 1.6,
+   "body_mm": [
+    660,
+    350,
+    830
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udx-4k32",
+   "name": "Barco UDX-4K32",
+   "lumens": 33000,
+   "aspect": 1.6,
+   "body_mm": [
+    660,
+    350,
+    830
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udx-u40",
+   "name": "Barco UDX-U40",
+   "lumens": 39000,
+   "aspect": 1.3333,
+   "body_mm": [
+    660,
+    350,
+    830
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udx-w40",
+   "name": "Barco UDX-W40",
+   "lumens": 40000,
+   "aspect": 1.6,
+   "body_mm": [
+    660,
+    350,
+    830
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udx-4k40",
+   "name": "Barco UDX-4K40",
+   "lumens": 40000,
+   "aspect": 1.6,
+   "body_mm": [
+    660,
+    350,
+    830
+   ],
+   "throw_ratio": 1.4
+  },
+  {
+   "id": "barco-udx-u45-lc",
+   "name": "Barco UDX-U45 LC",
+   "lumens": 45000,
+   "aspect": 1.3333,
+   "body_mm": [
+    660,
+    350,
+    830
+   ],
+   "throw_ratio": 1.4
+  }
+ ]
+}

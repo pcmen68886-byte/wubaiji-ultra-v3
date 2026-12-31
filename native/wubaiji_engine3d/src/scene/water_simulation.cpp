@@ -1,4 +1,5 @@
 #include "scene/water_simulation.hpp"
+#include "scene/device_meshes.hpp"
 #include "scene/ocean_level.hpp"
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -746,7 +747,17 @@ void FountainSimulation::update_lamps(
                 continue;
             }
         }
-        if (!modeled_lamp_heads_[i] && f.has_light) {
+        if (!modeled_lamp_heads_[i] && f.has_light && is_stage_family(f.family)) {
+            // Stage luminaires beam from the lens of their posed head.
+            const StagePose pose = stage_fixture_pose(f);
+            const glm::vec3 color = f.rgb * f.light;
+            const bool active = add(pose.lens_position, pose.direction, lamp_source_radius_, true, color, base_power);
+            const auto index = active ? static_cast<int32_t>(lamps_.size() - 1) : -1;
+            if (active) fixture_lamp_links_[i].push_back(static_cast<uint32_t>(index));
+            fixture_light_drafts_.push_back(
+                {{pose.lens_position, glm::dvec3(pose.direction), color, true, false, index}, -1});
+            end = fixture_light_drafts_.size();
+        } else if (!modeled_lamp_heads_[i] && f.has_light) {
             const glm::vec3 position = f.effective_anchor() + glm::vec3(0.0f, f.lift + 0.12f, 0.0f);
             const glm::vec3 color = f.rgb * f.light;
             const bool active = add(position, glm::vec3(0.0f), lamp_source_radius_, false, color, base_power);

@@ -19,6 +19,7 @@
 #include "render/smaa_pass.hpp"
 #include "render/video_player_dx12.hpp"
 #include "render/video_projection_pass.hpp"
+#include "scene/device_meshes.hpp"
 #include "render/viewport_hud.hpp"
 #include "render/viewport_view_cube.hpp"
 #include "render/water_impact_field.hpp"
@@ -571,6 +572,7 @@ private:
     GpuMesh fallback_lamp_mesh_;
     GpuMesh drone_airframe_mesh_;
     GpuMesh proxy_box_mesh_;
+    std::array<GpuMesh, kDeviceMeshCount> device_meshes_{};
     RenderTarget2D imag_color_;
     RenderTarget2D imag_depth_;
     std::vector<GpuPbrInstance> proxy_instances_scratch_;

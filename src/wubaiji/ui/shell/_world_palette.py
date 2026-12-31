@@ -25,6 +25,7 @@ from wubaiji.ui.panels.scene3d.cards import build_device_card_pixmap
 from wubaiji.ui.panels.scene3d.catalog import (
     AUXILIARY_BY_KEY,
     FAMILY_LABELS,
+    PROJECTOR_COMPONENTS,
     AuxiliaryComponentCard,
     Scene3DDeviceCard,
     load_builtin_device_cards,
@@ -101,6 +102,16 @@ def _devices(ctx: Any) -> tuple[_Entry, ...]:
                     device,
                 )
             )
+    rows.extend(
+        _Entry(
+            card.key,
+            card.label,
+            card.tooltip.split(" · ")[0],
+            "投影机",
+            f"{card.label} {card.label.replace('-', '')} barco 巴可 投影机".casefold(),
+        )
+        for card in PROJECTOR_COMPONENTS
+    )
     for card in builtins.values():
         if card.card_id not in seen:
             rows.append(
@@ -218,7 +229,7 @@ def _symbol(p: QPainter, key: str, rect: QRectF, active: bool) -> None:
     p.setPen(stroke)
     if key.startswith("brush:"):
         _brush_symbol(p, key.removeprefix("brush:"))
-    elif key == "projector":
+    elif key == "projector" or key.startswith("projector:"):
         p.setPen(Qt.PenStyle.NoPen)
         p.drawPolygon(_polygon((23, 17), (39, 7), (39, 33), (23, 23)))
         p.setPen(stroke)
@@ -311,7 +322,7 @@ class _Tool(QAbstractButton):
 
     def _draw_content(self, p: QPainter, active: bool) -> None:
         w, h = self.width(), self.height()
-        if isinstance(self.card, _Entry) and self.card.key.startswith("fixture:"):
+        if isinstance(self.card, _Entry) and self.card.key.startswith(("fixture:", "projector:")):
             self._draw_device(p, self.card, active)
             return
         p.setFont(ui_font(10.5, bold=True))
@@ -334,13 +345,17 @@ class _Tool(QAbstractButton):
 
     def _draw_device(self, p: QPainter, entry: _Entry, active: bool) -> None:
         w, h = self.width(), self.height()
-        if entry.device is not None:
+        if entry.key.startswith("projector:"):
+            _symbol(p, entry.key, QRectF(8, (h - 40) / 2, 40, 40), active)
+            thumb = None
+        elif entry.device is not None:
             thumb = build_device_card_pixmap(entry.device, size=84)
         else:
             thumb = load_tabler_pixmap("bulb", size=44, color=_tone("rhine_code").name())
         p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         side = 45 if entry.device else 30
-        p.drawPixmap((56 - side) // 2, (h - side) // 2, side, side, thumb)
+        if thumb is not None:
+            p.drawPixmap((56 - side) // 2, (h - side) // 2, side, side, thumb)
         for text, y, title in ((entry.label, h / 2 - 22, True), (entry.detail, h / 2 + 2, False)):
             p.setFont(ui_font(9.5 if title else 8, bold=title))
             p.setPen(_tone("ink" if title else "accent" if active else "muted"))
@@ -489,7 +504,8 @@ class WorldPalette(QWidget):
         self._origin.addItem("全部来源 ▾", "")
         self._origin.addItem("当前工程 ▾", "工程")
         self._origin.addItem("已安装 ▾", "设备库")
-        self._origin.addItem("内置水型 ▾", "内置")
+        self._origin.addItem("内置设备 ▾", "内置")
+        self._origin.addItem("投影机 ▾", "投影机")
         self._origin.currentIndexChanged.connect(self._filter)
         row.addWidget(self._origin)
         self._search = QLineEdit(self)
@@ -574,7 +590,7 @@ class WorldPalette(QWidget):
             and all(k in item.keywords for k in query)
         )
         current = self._header.current
-        if current and current.key.startswith("fixture:"):
+        if current and current.key.startswith(("fixture:", "projector:")):
             index = next((i for i, item in enumerate(self._matches) if item.key == current.key), None)
             if index is None:
                 self._cancel()

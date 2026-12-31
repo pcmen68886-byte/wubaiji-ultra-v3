@@ -10,7 +10,7 @@ import logging
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Final
 
 import msgspec
 
@@ -107,14 +107,23 @@ def _match(profile: FixtureProfile, catalogue: tuple[_Binding, ...]) -> _Binding
     return match
 
 
+_STAGE_FAMILIES: Final = frozenset(("moving_head", "par", "bar", "strobe", "beam", "spot"))
+_STAGE_RANGES: Final = {"motor_x": (-270.0, 270.0), "motor_y": (-135.0, 135.0)}
+
+
 def _joints(profile: FixtureProfile, binding: _Binding | None) -> list[dict[str, Any]]:
     result: list[dict[str, Any]] = []
     authored = {j.semantic: j for j in binding.joints} if binding else {}
-    for kind, axis in (("motor_x", (1, 0, 0)), ("motor_y", (0, 0, 1)), ("motor_z", (0, 1, 0))):
+    # On a stage luminaire motor_x pans about the upright axis and motor_y tilts the head.
+    stage = binding is None and profile.family in _STAGE_FAMILIES
+    pan, tilt = ((0, 1, 0), (1, 0, 0)) if stage else ((1, 0, 0), (0, 0, 1))
+    for kind, axis in (("motor_x", pan), ("motor_y", tilt), ("motor_z", (0, 1, 0))):
         if kind not in profile.channels:
             continue
         joint = authored.get(kind) or (authored.get("height") if kind == "motor_z" else None)
         limits = joint.range if joint else profile.motor_ranges.get(kind)
+        if limits is None and stage:
+            limits = _STAGE_RANGES.get(kind)
         if limits is None:
             continue
         lift = joint is not None and joint.role == "translate"

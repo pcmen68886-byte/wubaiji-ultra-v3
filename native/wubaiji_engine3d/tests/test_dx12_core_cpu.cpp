@@ -20,6 +20,7 @@
 #include "rhi/dx12_shaders.hpp"
 #include "rhi/video_projector_shaders.hpp"
 #include "rhi/xess_fg_pipeline.hpp"
+#include "scene/device_meshes.hpp"
 #include "scene/environment_look.hpp"
 #include "scene/model_loader.hpp"
 #include "scene/programme_visual_sources_v2.hpp"
@@ -52,6 +53,38 @@ using namespace e3d::dx12;
     } while (0)
 
 #define REQUIRE_NEAR(a, b, eps) REQUIRE(std::abs((a) - (b)) <= (eps))
+
+static void test_device_meshes_and_stage_pose() {
+    using namespace e3d::dx12;
+    std::vector<PbrVertex> vertices;
+    std::vector<uint32_t> indices;
+    for (std::size_t mesh = 0; mesh < kDeviceMeshCount; ++mesh) {
+        build_device_mesh(static_cast<DeviceMesh>(mesh), vertices, indices);
+        REQUIRE(!vertices.empty() && indices.size() % 3 == 0);
+        for (const uint32_t index : indices) REQUIRE(index < vertices.size());
+        for (const auto& v : vertices) {
+            REQUIRE(std::isfinite(v.pos[0]) && std::isfinite(v.pos[1]) && std::isfinite(v.pos[2]));
+            const float n = v.normal[0] * v.normal[0] + v.normal[1] * v.normal[1] + v.normal[2] * v.normal[2];
+            REQUIRE(std::abs(n - 1.0f) < 1e-3f);
+        }
+    }
+    build_device_mesh(DeviceMesh::Projector, vertices, indices);
+    for (const auto& v : vertices) REQUIRE(v.pos[2] >= -1e-4f); // nothing in front of the lens
+
+    REQUIRE(is_stage_family("moving_head") && !is_stage_family("luminaire"));
+    FixtureRuntime fixture;
+    fixture.family = "moving_head";
+    fixture.anchor = glm::vec3(1.0f, 2.0f, 3.0f);
+    const StagePose rest = stage_fixture_pose(fixture);
+    REQUIRE(glm::length(rest.direction - glm::vec3(0.0f, 1.0f, 0.0f)) < 1e-4f);
+    REQUIRE(rest.lens_position.y > 2.5f);
+    fixture.current_angles_rad["motor_y"] = 1.5707963f; // tilt toward +Z
+    const StagePose tilted = stage_fixture_pose(fixture);
+    REQUIRE(glm::length(tilted.direction - glm::vec3(0.0f, 0.0f, 1.0f)) < 1e-4f);
+    fixture.current_angles_rad["motor_x"] = 1.5707963f; // pan carries the tilted head to +X
+    const StagePose panned = stage_fixture_pose(fixture);
+    REQUIRE(glm::length(panned.direction - glm::vec3(1.0f, 0.0f, 0.0f)) < 1e-4f);
+}
 
 static void test_first_fixture_spot_pool() {
     const glm::dvec3 center(0.0, 0.0, 0.5), up(0.0, 1.0, 0.0), white(0.4);
@@ -2347,6 +2380,7 @@ int main() {
     test_v2_hydraulics_camera_and_spatial_overrides();
     test_first_fixture_spot_pool();
     test_look_parity();
+    test_device_meshes_and_stage_pose();
     test_environment_art_controls();
     test_imported_gltf_default_scene();
     test_imported_scene_lod_keeps_surface();

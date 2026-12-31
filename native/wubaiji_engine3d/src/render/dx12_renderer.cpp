@@ -438,6 +438,7 @@ void Dx12Renderer::shutdown() {
     ocean_live_epoch_ = -1.0;
     fallback_nozzle_mesh_ = {};
     fallback_lamp_mesh_ = {};
+    device_meshes_ = {};
     drone_airframe_mesh_ = {};
     proxy_box_mesh_ = {};
     imag_color_ = {};
@@ -781,7 +782,7 @@ bool Dx12Renderer::build_static_geometry() {
 
     std::vector<PbrVertex> v;
     std::vector<uint32_t> idx;
-    build_procedural_cylinder(v, idx, 0.065f, 0.24f, 12, glm::vec3(0.58f, 0.62f, 0.68f), 0.78f, 0.30f);
+    build_device_mesh(DeviceMesh::Nozzle, v, idx);
     if (!upload_static_mesh(dev_, v.data(), static_cast<uint32_t>(v.size()), sizeof(PbrVertex),
                             idx.data(), static_cast<uint32_t>(idx.size()), fallback_nozzle_mesh_)) {
         return false;
@@ -791,6 +792,14 @@ bool Dx12Renderer::build_static_geometry() {
     if (!upload_static_mesh(dev_, v.data(), static_cast<uint32_t>(v.size()), sizeof(PbrVertex),
                             idx.data(), static_cast<uint32_t>(idx.size()), fallback_lamp_mesh_)) {
         return false;
+    }
+
+    for (std::size_t mesh = 0; mesh < kDeviceMeshCount; ++mesh) {
+        build_device_mesh(static_cast<DeviceMesh>(mesh), v, idx);
+        if (!upload_static_mesh(dev_, v.data(), static_cast<uint32_t>(v.size()), sizeof(PbrVertex),
+                                idx.data(), static_cast<uint32_t>(idx.size()), device_meshes_[mesh])) {
+            return false;
+        }
     }
 
     build_quadcopter_airframe_mesh(v, idx);
@@ -1593,8 +1602,8 @@ void Dx12Renderer::build_overlay_geometry(
                         const int e[12][2] = {{0,1},{2,3},{4,5},{6,7},{0,2},{1,3},{4,6},{5,7},{0,4},{1,5},{2,6},{3,7}};
                         for (auto& ed : e) push_seg(pts[ed[0]], pts[ed[1]], col);
                     };
-                    push_obox(pr.position, {0.38f, 0.24f, 0.48f}, body_c);
-                    push_seg(pr.position + fwd * 0.48f, pr.position + fwd * 0.85f, glm::vec4(1.0f, 0.85f, 0.35f, 0.95f));
+                    if (is_sel) push_obox(pr.position - fwd * (0.14f + pr.body_size.z * 0.5f), pr.body_size * 0.52f, body_c);
+                    push_seg(pr.position, pr.position + fwd * 0.45f, glm::vec4(1.0f, 0.85f, 0.35f, 0.95f));
                     if (in.overlays.show_frustums && pr.show_frustum && focused("video-projector", pr.id)) {
                         const float td = pr.throw_distance;
                         const float hy = std::tan(0.5f * glm::radians(pr.fov_deg)) * td;
@@ -3177,6 +3186,9 @@ bool Dx12Renderer::render_frame(const FrameRenderInput& in, bool present_to_scre
         if (batch_min_dist) batch_min_dist->clear();
         fallback_nozzles.clear();
         fallback_lamps.clear();
+        std::array<std::vector<GpuPbrInstance>, kDeviceMeshCount> stage_instances;
+        std::array<std::vector<GpuPbrInstance>, kDeviceMeshCount> stage_blueprints;
+        float stage_min_d2 = 1e30f;
 
         uint32_t vis_cnt = 0;
         uint32_t culled_cnt = 0;
@@ -3342,6 +3354,35 @@ bool Dx12Renderer::render_frame(const FrameRenderInput& in, bool present_to_scre
                     continue;
                 }
                 ++vis_cnt;
+                if (!f.water_spec.valid && is_stage_family(f.family)) {
+                    const StagePose pose = stage_fixture_pose(f);
+                    const StageParts parts = stage_parts(f.family);
+                    const glm::vec3 to_eye = eff_anchor - cam_eye;
+                    stage_min_d2 = std::min(stage_min_d2, glm::dot(to_eye, to_eye));
+                    const auto push_part = [&](DeviceMesh mesh, const glm::mat4& world, const glm::vec4& emissive) {
+                        if (mesh == DeviceMesh::Count) return;
+                        GpuPbrInstance part;
+                        part.world = world;
+                        part.prev_world = world;
+                        part.emissive_rgba = emissive;
+                        part.tint_flags = glm::vec4(1.0f, 1.0f, 1.0f, (!collect_blueprint && is_sel) ? 1.0f : 0.0f);
+                        const auto slot = static_cast<std::size_t>(mesh);
+                        if (collect_blueprint && bp_mode > 0.5f) {
+                            GpuPbrInstance ghost = part;
+                            ghost.tint_flags.w = bp_mode;
+                            stage_blueprints[slot].push_back(ghost);
+                        }
+                        if (!replace_with_blueprint) stage_instances[slot].push_back(part);
+                    };
+                    const glm::vec4 glow = (!draft && !for_shadow && f.has_light)
+                        ? glm::vec4(f.rgb, f.light * 2.0f) : glm::vec4(0.0f);
+                    // Without a separate yoke the whole bracket turns with pan.
+                    push_part(parts.base, parts.yoke == DeviceMesh::Count ? pose.yoke : pose.root, glm::vec4(0.0f));
+                    push_part(parts.yoke, pose.yoke, glm::vec4(0.0f));
+                    push_part(parts.head, pose.head, glm::vec4(0.0f));
+                    push_part(parts.lens, pose.head, glow);
+                    continue;
+                }
                 const glm::mat4 w = glm::translate(glm::mat4(1.0f), eff_anchor + glm::vec3(0.0f, f.lift, 0.0f)) * f.effective_mount();
                 GpuPbrInstance gi;
                 gi.world = w;
@@ -3525,6 +3566,13 @@ bool Dx12Renderer::render_frame(const FrameRenderInput& in, bool present_to_scre
                                    upload_array(fallback_nozzles.data(), fallback_nozzles.size(), sizeof(GpuPbrInstance)),
                                    static_cast<uint32_t>(fallback_nozzles.size()), fallback_nozzle_min_d2});
         }
+        for (std::size_t mesh = 0; mesh < kDeviceMeshCount; ++mesh) {
+            const auto& parts = stage_instances[mesh];
+            if (parts.empty()) continue;
+            out_batches.push_back({&device_meshes_[mesh], default_white_tex_.srv.gpu,
+                                   upload_array(parts.data(), parts.size(), sizeof(GpuPbrInstance)),
+                                   static_cast<uint32_t>(parts.size()), stage_min_d2});
+        }
         if (!fallback_lamps.empty()) {
             out_batches.push_back({&fallback_lamp_mesh_, default_white_tex_.srv.gpu,
                                    upload_array(fallback_lamps.data(), fallback_lamps.size(), sizeof(GpuPbrInstance)),
@@ -3539,6 +3587,13 @@ bool Dx12Renderer::render_frame(const FrameRenderInput& in, bool present_to_scre
                 blueprint_batches_scratch_.push_back({&mit->second, default_white_tex_.srv.gpu,
                     upload_array(vec.data(), vec.size(), sizeof(GpuPbrInstance)),
                     static_cast<uint32_t>(vec.size()), 0.0f});
+            }
+            for (std::size_t mesh = 0; mesh < kDeviceMeshCount; ++mesh) {
+                const auto& parts = stage_blueprints[mesh];
+                if (parts.empty()) continue;
+                blueprint_batches_scratch_.push_back({&device_meshes_[mesh], default_white_tex_.srv.gpu,
+                    upload_array(parts.data(), parts.size(), sizeof(GpuPbrInstance)),
+                    static_cast<uint32_t>(parts.size()), 0.0f});
             }
             if (!blueprint_fallback_nozzles_scratch_.empty()) {
                 blueprint_batches_scratch_.push_back({&fallback_nozzle_mesh_, default_white_tex_.srv.gpu,
@@ -4448,11 +4503,10 @@ bool Dx12Renderer::render_frame(const FrameRenderInput& in, bool present_to_scre
     }
     draw_video_walls(false, false, false);
 
-    /* Pass 3.5: Depth-Tested GPU Instanced Visual Proxies (Projectors, Lasers, Fireworks, Drone Pads, Fill Lights) */
+    /* Pass 3.5: Depth-tested equipment bodies (projectors, lasers, fireworks, drone pads) and fill lights */
     if (!in.live_mode && !in.is_offline_export && !in.timeline_playing && in.overlays.show_overlays && proxy_box_mesh_.index_count > 0) {
-        proxy_instances_scratch_.clear();
-        auto push_proxy = [&](const glm::vec3& pos, const glm::vec3& rot_deg, const glm::vec3& sz,
-                              const glm::vec3& tint, bool selected, float emissive_gain) {
+        const auto make_body = [](const glm::vec3& pos, const glm::vec3& rot_deg, const glm::vec3& sz,
+                                  const glm::vec3& tint, bool selected, float emissive_gain) {
             glm::mat4 m = glm::translate(glm::mat4(1.0f), pos);
             m = glm::rotate(m, glm::radians(rot_deg.y), glm::vec3(0.0f, 1.0f, 0.0f));
             m = glm::rotate(m, glm::radians(rot_deg.x), glm::vec3(1.0f, 0.0f, 0.0f));
@@ -4463,57 +4517,64 @@ bool Dx12Renderer::render_frame(const FrameRenderInput& in, bool present_to_scre
             inst.prev_world = m;
             inst.tint_flags = glm::vec4(tint, selected ? 1.0f : 0.0f);
             inst.emissive_rgba = glm::vec4(tint, emissive_gain);
-            proxy_instances_scratch_.push_back(inst);
+            return inst;
         };
+        const auto draw_bodies = [&](const GpuMesh& mesh) {
+            if (proxy_instances_scratch_.empty() || mesh.index_count == 0) return;
+            const auto gpu = upload_array(proxy_instances_scratch_.data(), proxy_instances_scratch_.size(), sizeof(GpuPbrInstance));
+            if (gpu != 0) {
+                cmd->SetPipelineState(scene_motion_data ? pipelines_.pso_pbr.Get() : pipelines_.pso_pbr_refl.Get());
+                cmd->SetGraphicsRootShaderResourceView(2, gpu);
+                cmd->SetGraphicsRootDescriptorTable(6, default_white_tex_.srv.gpu);
+                cmd->SetGraphicsRootDescriptorTable(23, default_normal_tex_.srv.gpu);
+                cmd->IASetVertexBuffers(0, 1, &mesh.vbv);
+                cmd->IASetIndexBuffer(&mesh.ibv);
+                cmd->DrawIndexedInstanced(mesh.index_count, static_cast<uint32_t>(proxy_instances_scratch_.size()), 0, 0, 0);
+                ++draw_calls;
+            }
+            proxy_instances_scratch_.clear();
+        };
+        const auto equipment = [&](const std::string& role, const std::string& id, const glm::vec3& pos,
+                                   const glm::vec3& rot_deg, const glm::vec3& scale) {
+            const bool sel = in.selected_visual_object.role == role && in.selected_visual_object.id == id;
+            proxy_instances_scratch_.push_back(make_body(pos, rot_deg, scale,
+                sel ? glm::vec3(0.0f, 0.92f, 1.0f) : glm::vec3(1.0f), sel, sel ? 0.6f : 0.0f));
+        };
+        const auto mesh_of = [&](DeviceMesh id) -> const GpuMesh& { return device_meshes_[static_cast<std::size_t>(id)]; };
+        proxy_instances_scratch_.clear();
         if (in.visual_scene) {
             if (in.categories.projectors) {
                 for (const auto& pr : in.visual_scene->projectors) {
-                    const bool sel = (in.selected_visual_object.role == "video-projector" && in.selected_visual_object.id == pr.id);
-                    push_proxy(pr.position, pr.rotation_deg, {0.72f, 0.44f, 0.88f},
-                               sel ? glm::vec3(0.0f, 0.90f, 1.0f) : glm::vec3(0.26f, 0.78f, 0.96f), sel, sel ? 1.2f : 0.35f);
+                    equipment("video-projector", pr.id, pr.position, pr.rotation_deg, pr.body_size / kProjectorBodySize);
                 }
+                draw_bodies(mesh_of(DeviceMesh::Projector));
             }
             if (in.categories.lasers) {
                 for (const auto& ll : in.visual_scene->laser_locators) {
-                    const bool sel = (in.selected_visual_object.role == "laser-point" && in.selected_visual_object.id == ll.id);
-                    push_proxy(ll.position, ll.rotation_deg, {0.46f, 0.36f, 0.54f},
-                               sel ? glm::vec3(0.0f, 0.92f, 1.0f) : glm::vec3(0.18f, 0.95f, 0.50f), sel, sel ? 1.2f : 0.38f);
+                    equipment("laser-point", ll.id, ll.position, ll.rotation_deg, glm::vec3(1.0f));
                 }
+                draw_bodies(mesh_of(DeviceMesh::Laser));
             }
             if (in.categories.fireworks) {
                 for (const auto& fl : in.visual_scene->firework_locators) {
-                    const bool sel = (in.selected_visual_object.role == "firework-point" && in.selected_visual_object.id == fl.id);
-                    push_proxy(fl.position + glm::vec3(0.0f, 0.25f, 0.0f), fl.rotation_deg, {0.82f, 0.52f, 0.64f},
-                               sel ? glm::vec3(0.0f, 0.92f, 1.0f) : glm::vec3(0.98f, 0.68f, 0.20f), sel, sel ? 1.2f : 0.35f);
+                    equipment("firework-point", fl.id, fl.position, fl.rotation_deg, glm::vec3(1.0f));
                 }
+                draw_bodies(mesh_of(DeviceMesh::FireworkRack));
             }
             if (in.categories.drones) {
                 for (const auto& dl : in.visual_scene->drone_locators) {
-                    const bool sel = (in.selected_visual_object.role == "drone-point" && in.selected_visual_object.id == dl.id);
-                    push_proxy(dl.position + glm::vec3(0.0f, 0.06f, 0.0f), dl.rotation_deg, {1.4f, 0.12f, 1.4f},
-                               sel ? glm::vec3(0.0f, 0.92f, 1.0f) : glm::vec3(0.28f, 0.80f, 0.96f), sel, sel ? 1.1f : 0.28f);
+                    equipment("drone-point", dl.id, dl.position, dl.rotation_deg, glm::vec3(1.0f));
                 }
+                draw_bodies(mesh_of(DeviceMesh::DronePad));
             }
         }
         if (in.categories.lights && in.virtual_fill_points) {
             for (const auto& fp : *in.virtual_fill_points) {
                 const bool sel = (in.selected_visual_object.role == "fill-light" && in.selected_visual_object.id == fp.id);
-                push_proxy(fp.position, {0.0f, 45.0f, 0.0f}, {0.42f, 0.42f, 0.42f},
-                           sel ? glm::vec3(0.0f, 0.92f, 1.0f) : glm::vec3(1.0f, 0.86f, 0.38f), sel, sel ? 1.3f : 0.45f);
+                proxy_instances_scratch_.push_back(make_body(fp.position, {0.0f, 45.0f, 0.0f}, {0.42f, 0.42f, 0.42f},
+                    sel ? glm::vec3(0.0f, 0.92f, 1.0f) : glm::vec3(1.0f, 0.86f, 0.38f), sel, sel ? 1.3f : 0.45f));
             }
-        }
-        if (!proxy_instances_scratch_.empty()) {
-            const auto proxy_gpu = upload_array(proxy_instances_scratch_.data(), proxy_instances_scratch_.size(), sizeof(GpuPbrInstance));
-            if (proxy_gpu != 0) {
-                cmd->SetPipelineState(scene_motion_data ? pipelines_.pso_pbr.Get() : pipelines_.pso_pbr_refl.Get());
-                cmd->SetGraphicsRootShaderResourceView(2, proxy_gpu);
-                cmd->SetGraphicsRootDescriptorTable(6, default_white_tex_.srv.gpu);
-                cmd->SetGraphicsRootDescriptorTable(23, default_normal_tex_.srv.gpu);
-                cmd->IASetVertexBuffers(0, 1, &proxy_box_mesh_.vbv);
-                cmd->IASetIndexBuffer(&proxy_box_mesh_.ibv);
-                cmd->DrawIndexedInstanced(proxy_box_mesh_.index_count, static_cast<uint32_t>(proxy_instances_scratch_.size()), 0, 0, 0);
-                ++draw_calls;
-            }
+            draw_bodies(proxy_box_mesh_);
         }
     }
 
